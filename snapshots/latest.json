@@ -134,7 +134,7 @@
       "axis": "config",
       "name": "grantType",
       "sdks": {
-        "android": "missing",
+        "android": "supported",
         "flutter": "supported",
         "ios": "supported",
         "javascript": "supported"
@@ -340,6 +340,16 @@
         "javascript": "missing"
       }
     },
+    "extra:deletemeagent": {
+      "axis": "extra",
+      "name": "deleteMeAgent",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
     "extra:disablehttphandler": {
       "axis": "extra",
       "name": "disableHttpHandler",
@@ -488,6 +498,26 @@
         "flutter": "missing",
         "ios": "missing",
         "javascript": "supported"
+      }
+    },
+    "extra:getmeagent": {
+      "axis": "extra",
+      "name": "getMeAgent",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:getmeagents": {
+      "axis": "extra",
+      "name": "getMeAgents",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
       }
     },
     "extra:getoautherrormessage": {
@@ -750,6 +780,26 @@
         "javascript": "missing"
       }
     },
+    "extra:suspendallmeagents": {
+      "axis": "extra",
+      "name": "suspendAllMeAgents",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:suspendmeagent": {
+      "axis": "extra",
+      "name": "suspendMeAgent",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
     "extra:switchorganizationunit": {
       "axis": "extra",
       "name": "switchOrganizationUnit",
@@ -758,6 +808,46 @@
         "flutter": "missing",
         "ios": "missing",
         "javascript": "supported"
+      }
+    },
+    "extra:track": {
+      "axis": "extra",
+      "name": "track",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:trackpageview": {
+      "axis": "extra",
+      "name": "trackPageView",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:unsuspendmeagent": {
+      "axis": "extra",
+      "name": "unsuspendMeAgent",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:updatemeagent": {
+      "axis": "extra",
+      "name": "updateMeAgent",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
       }
     },
     "extra:updateusercredentials": {
@@ -1171,15 +1261,15 @@
       }
     }
   },
-  "generated": "2026-11-23 17:44 UTC",
+  "generated": "2026-11-30 18:46 UTC",
   "product": {
     "branch": "main",
-    "commit": "d5a2109"
+    "commit": "f943408"
   },
   "sdks": {
-    "android": "d9205c1",
-    "flutter": "5e7077d",
-    "ios": "195d8f1",
-    "javascript": "71cebdb"
+    "android": "07ed975",
+    "flutter": "0ae4caf",
+    "ios": "a8c7ef2",
+    "javascript": "593c604"
   }
 }
