@@ -1,3 +1,11 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./docs/assets/banner-light.png">
+    <img alt="HQ by Brion Mario" src="./docs/assets/banner-dark.png" width="400">
+  </picture>
+</p>
+
 # hq
 
 A personal work dashboard, read every morning. It pulls three things onto one page:
