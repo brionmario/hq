@@ -1,11 +1,13 @@
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import type { ReactNode } from 'react'
 import { days, share, shortDate, type Counts, type Data, type Issue, type Status, STATUS_LABEL } from '../lib/data'
 
 export function SectionHead({ id, title, aside, level = 2 }: { id?: string; title: string; aside?: ReactNode; level?: 1 | 2 }) {
-  const Tag = level === 1 ? 'h1' : 'h2'
+  // The page title lives in the top bar, so a page-level head only carries its aside.
+  if (level === 1) return aside === undefined ? null : <p className="page-note dim small">{aside}</p>
   return (
-    <div className={`section-head${level === 1 ? ' is-page' : ''}`}>
-      <Tag id={id}>{title}</Tag>
+    <div className="section-head">
+      <h2 id={id}>{title}</h2>
       {aside !== undefined && <span className="dim small">{aside}</span>}
     </div>
   )
@@ -31,14 +33,15 @@ export function StatusMark({ status, label = true }: { status: Status; label?: b
 
 export function Filters<T extends string>({ label, options, value, onChange }: { label: string; options: { value: T; label: string; count?: number }[]; value: T; onChange: (value: T) => void }) {
   return (
-    <div className="filters" role="group" aria-label={label}>
+    <SegmentedControl className="segmented" aria-label={label} value={value} onValueChange={(next) => next && onChange(next as T)}>
+      <SegmentedControlIndicator />
       {options.map((option) => (
-        <button key={option.value} type="button" aria-pressed={value === option.value} onClick={() => onChange(option.value)}>
+        <SegmentedControlItem key={option.value} value={option.value}>
           {option.label}
-          {option.count !== undefined && <span className="mono dim"> {option.count}</span>}
-        </button>
+          {option.count !== undefined && <span className="mono count">{option.count}</span>}
+        </SegmentedControlItem>
       ))}
-    </div>
+    </SegmentedControl>
   )
 }
 

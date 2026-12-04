@@ -74,8 +74,8 @@ they were considered.
 
 ## Theme
 
-The dashboard follows the operating system by default. The masthead carries an Auto / Light /
-Dark control that overrides it in either direction, remembered per browser. The choice is
+The dashboard follows the operating system by default. The top bar carries a light, dark
+and system picker that overrides it in either direction, remembered per browser. The choice is
 stamped on the page before it paints, so switching does not flash the other theme first, and
 a browser that blocks site data simply falls back to the system setting.
 

@@ -1,4 +1,4 @@
-import { SectionHead, StatusMark } from '../components/common'
+import { StatusMark } from '../components/common'
 import type { Status } from '../lib/data'
 import { href, ROUTES } from '../lib/router'
 
@@ -21,9 +21,8 @@ const VERDICTS: [Status, string][] = [
 
 export function About() {
   return (
-    <article className="prose">
+    <article className="panel prose">
       <p><a href={href(ROUTES.parity)}>Back to SDK parity</a></p>
-      <SectionHead level={1} title="How parity is measured" />
       <p>
         A flow is assembled from executors and rendered from elements the server sends to the client. Where an SDK cannot handle one of them, an
         application built on that SDK breaks at the step the user reaches it, and nothing before then says so. The parity page exists to find those

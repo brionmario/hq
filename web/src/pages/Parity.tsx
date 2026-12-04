@@ -125,11 +125,11 @@ export function Parity({ data }: { data: Data }) {
         title="SDK parity"
         aside={<>product <span className="mono">{parity.product.commit}</span> · {parity.generated} · <a href={href(ROUTES.about)}>how this is measured</a></>}
       />
-      <section>
+      <section className="panel">
         <ParitySummary data={data} />
       </section>
 
-      <section>
+      <section className="panel">
         <div className="toolbar">
           <Filters
             label="Show"
@@ -200,7 +200,7 @@ export function Parity({ data }: { data: Data }) {
       </section>
 
       {parity.staleOverrides.length > 0 && (
-        <section>
+        <section className="panel">
           <SectionHead title="Stale overrides" aside={<span className="mono">{parity.staleOverrides.length}</span>} />
           <p className="lede">These are named in <code>catalogue/overrides.yaml</code> and no longer exist upstream. Usually a rename.</p>
           <p className="mono small muted">{parity.staleOverrides.join(' · ')}</p>
