@@ -24,6 +24,14 @@ function grouped(prs: PullRequest[]): PullRequest[][] {
   return [...groups.values()]
 }
 
+// What a row from a feed is called on the Today page. A source with no entry here is
+// labelled with its folder name, which is wrong-looking enough to notice and add.
+const FEED_LABEL: Record<string, string> = {
+  'issue-audit': 'Audit',
+  medmark: 'Medmark',
+  opencv: 'OpenCV',
+}
+
 const link = (pr: PullRequest) => ({ text: `${pr.repo}#${pr.number}`, url: pr.url })
 
 function span(values: number[]): string {
@@ -99,7 +107,7 @@ export function needs({ parity, feeds }: Data): Need[] {
       if (!item.needsAction) continue
       out.push({
         kind: 'feed',
-        label: source === 'issue-audit' ? 'Audit' : 'Personal',
+        label: FEED_LABEL[source] ?? source,
         title: item.title,
         links: item.url ? [{ text: 'open', url: item.url }] : [],
         note: [item.project ?? item.kind, item.detail].filter(Boolean).join(' · '),

@@ -246,6 +246,53 @@ ul {
 .side-link[aria-current='page'] .dim {
   color: inherit;
 }
+/* A section heading is a button that folds its track away. It keeps the heading's own
+   type, so making it pressable did not make it louder than the links beneath it. */
+.side-head {
+  width: 100%;
+  margin: 0;
+  padding: 4px 12px 6px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-align: left;
+  cursor: pointer;
+}
+.side-head:hover {
+  color: var(--text-muted);
+}
+.side-head .chev {
+  margin-left: auto;
+  transition: transform var(--fast) var(--ease);
+}
+.side-head[aria-expanded='false'] .chev {
+  transform: rotate(-90deg);
+}
+/* The count follows the heading into the fold, so a folded section still says what is in
+   it rather than only that something is. */
+.side-head .pill {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--sunken);
+  font-size: 10px;
+  letter-spacing: 0;
+  color: var(--text-dim);
+}
+.side-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+/* An author `display` beats the browser's own rule for [hidden], so a folded section would
+   stay on screen with only its chevron turned. */
+.side-items[hidden] {
+  display: none;
+}
 .side-foot {
   display: flex;
   flex-direction: column;
@@ -1897,4 +1944,47 @@ main:has(> .inbox) {
 }
 :root[data-theme='dark'] .thunderid-mark-ink {
   fill: var(--text);
+}
+
+/* ------------------------------------------------- Medmark and OpenCV marks */
+
+.project-mark {
+  flex: 0 0 auto;
+}
+/* Near-white on a white sidebar is nothing at all, so the pale faces take the dim text
+   colour on light and keep the logo's own on dark. The opacities stay, so the two faces
+   still read as two. */
+.medmark-mark-face {
+  fill: var(--text-dim);
+}
+/* The tile drawn for a dark background, hidden until the page is on one. */
+.mark-on-dark {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .medmark-mark-face {
+    fill: #d9e1e3;
+  }
+  :root:not([data-theme='light']) .mark-on-light {
+    display: none;
+  }
+  :root:not([data-theme='light']) .mark-on-dark {
+    display: inline;
+  }
+}
+:root[data-theme='dark'] .medmark-mark-face {
+  fill: #d9e1e3;
+}
+:root[data-theme='dark'] .mark-on-light {
+  display: none;
+}
+:root[data-theme='dark'] .mark-on-dark {
+  display: inline;
+}
+/* A light theme chosen explicitly must win over the system being dark. */
+:root[data-theme='light'] .mark-on-light {
+  display: inline;
+}
+:root[data-theme='light'] .mark-on-dark {
+  display: none;
 }

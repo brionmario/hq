@@ -1,6 +1,7 @@
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
-import { UserRound } from 'lucide-react'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import openCvMarkDark from '../assets/opencv-mark-dark.png'
+import openCvMark from '../assets/opencv-mark.png'
 import { createPortal } from 'react-dom'
 import { href, ROUTES } from '../lib/router'
 
@@ -9,6 +10,43 @@ export interface NavItem {
   route: string
   count?: string
 }
+
+export interface Section {
+  name: string
+  /** Which mark heads the section. The marks themselves are defined below the theme picker. */
+  icon: 'thunderid' | 'medmark' | 'opencv'
+  /**
+   * What the heading says the section is carrying, shown beside its name. Only set it
+   * where one number is true of the whole section: adding DX issues to capabilities to
+   * pull requests would produce a number that counts nothing.
+   */
+  count?: string
+  items: NavItem[]
+}
+
+// Which sections are folded away, kept per browser like the theme. A section the reader
+// folded is a standing choice, not a thing to redo every morning.
+const COLLAPSED_KEY = 'hq-collapsed'
+
+function readCollapsed(): string[] {
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(COLLAPSED_KEY) ?? '[]')
+    return Array.isArray(stored) ? stored.filter((name): name is string => typeof name === 'string') : []
+  } catch {
+    return []
+  }
+}
+
+function writeCollapsed(names: string[]) {
+  try {
+    if (names.length) localStorage.setItem(COLLAPSED_KEY, JSON.stringify(names))
+    else localStorage.removeItem(COLLAPSED_KEY)
+  } catch {
+    // Site data is blocked: the choice holds for this visit only.
+  }
+}
+
+const slug = (name: string) => `section-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
 
 // A page that has its own sub-navigation takes over the sidebar while it is open: the
 // main menu steps aside for the page's queues, with a way back above them.
@@ -102,6 +140,81 @@ function ThunderIdMark() {
   )
 }
 
+// The Medmark mark, from the project's own logo. Its two pale faces are left as drawn on
+// the dark sidebar and darkened on light, where that near-white would disappear.
+function MedmarkMark() {
+  return (
+    <svg className="project-mark" aria-hidden="true" width="12" height="12" viewBox="0 0 80 80" fill="none">
+      <path d="M0 0H20.588V80H0V0Z" fill="#0B6B43" />
+      <path d="M20.588 0L39.9996 29.4118L59.4112 0H79.9993L39.9996 58.8235L0 0H20.588Z" fill="#4DBA8B" />
+      <path className="medmark-mark-face" d="M59.4121 0H80.0002V80H59.4121V0Z" fill="#D9E1E3" />
+      <path className="medmark-mark-face" opacity="0.7" d="M59.4121 0H80.0002L59.4121 29.4118V0Z" fill="#BFC9CC" />
+      <path opacity="0.35" d="M0 0H20.588V20.5882L0 0Z" fill="#145C45" />
+    </svg>
+  )
+}
+
+// OpenCV publishes its mark as a pair of tiles rather than a glyph, one drawn for a light
+// background and one for a dark. Both are rendered and the stylesheet shows whichever the
+// theme calls for, which an <img> cannot decide for itself and a <picture> would decide
+// from the system setting alone - ignoring the theme picker in the top bar.
+function OpenCvMark() {
+  return (
+    <>
+      <img className="project-mark mark-on-light" src={openCvMark} alt="" width="12" height="12" />
+      <img className="project-mark mark-on-dark" src={openCvMarkDark} alt="" width="12" height="12" />
+    </>
+  )
+}
+
+// One mark per section, so the three tracks are told apart without reading three headings.
+// Each is the project's own, which is why none of them is a generic icon.
+const SECTION_MARKS: Record<Section['icon'], ReactNode> = {
+  thunderid: <ThunderIdMark />,
+  medmark: <MedmarkMark />,
+  opencv: <OpenCvMark />,
+}
+
+function Chevron() {
+  return (
+    <svg className="chev" aria-hidden="true" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 4.5 6 7.5 9 4.5" />
+    </svg>
+  )
+}
+
+/**
+ * One track, under a heading that folds it away.
+ *
+ * A section holding the page you are on never folds, whatever was remembered: a sidebar
+ * that hides where you are has stopped being a map. The choice is kept, so it takes effect
+ * again as soon as you leave.
+ */
+function SectionGroup({ section, route, folded, onToggle, onCurrent }: {
+  section: Section
+  route: string
+  folded: boolean
+  onToggle: () => void
+  onCurrent: () => void
+}) {
+  const here = section.items.some((item) => item.route === route)
+  const open = here || !folded
+  const id = slug(section.name)
+  return (
+    <div className="side-group">
+      <button type="button" className="side-name has-mark side-head" aria-expanded={open} aria-controls={id} onClick={onToggle}>
+        {SECTION_MARKS[section.icon]}
+        <span>{section.name}</span>
+        {section.count && <span className="mono pill">{section.count}</span>}
+        <Chevron />
+      </button>
+      <div className="side-items" id={id} hidden={!open}>
+        {section.items.map((item) => <Link key={item.route} item={item} route={route} onCurrent={onCurrent} />)}
+      </div>
+    </div>
+  )
+}
+
 function Link({ item, route, onCurrent }: { item: NavItem; route: string; onCurrent?: () => void }) {
   // Choosing the section that is already open is how its filters come back: the address
   // does not change, so nothing else would tell the sidebar to drill in again.
@@ -117,15 +230,15 @@ interface Props {
   route: string
   title: string
   today: NavItem
-  thunderid: NavItem[]
-  personal: NavItem[]
+  sections: Section[]
   feeds: { label: string; at?: string }[]
   stamp?: string
   children: ReactNode
 }
 
-export function Shell({ route, title, today, thunderid, personal, feeds, stamp, children }: Props) {
+export function Shell({ route, title, today, sections, feeds, stamp, children }: Props) {
   const [open, setOpen] = useState(false)
+  const [collapsed, setCollapsed] = useState(readCollapsed)
   const [slot, setSlot] = useState<HTMLElement | null>(null)
   const [claimed, setClaimed] = useState(false)
   // Lets someone step back to the main menu without leaving the page they are on.
@@ -136,6 +249,12 @@ export function Shell({ route, title, today, thunderid, personal, feeds, stamp, 
     setOpen(false)
     setMenu(false)
   }, [route])
+  const toggle = (name: string) =>
+    setCollapsed((now) => {
+      const next = now.includes(name) ? now.filter((each) => each !== name) : [...now, name]
+      writeCollapsed(next)
+      return next
+    })
   useEffect(() => {
     if (!open) return
     const onKey = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false)
@@ -161,14 +280,16 @@ export function Shell({ route, title, today, thunderid, personal, feeds, stamp, 
           <div className="side-group">
             <Link item={today} route={route} />
           </div>
-          <div className="side-group">
-            <span className="side-name has-mark"><ThunderIdMark />ThunderID</span>
-            {thunderid.map((item) => <Link key={item.route} item={item} route={route} onCurrent={() => setMenu(false)} />)}
-          </div>
-          <div className="side-group">
-            <span className="side-name has-mark"><UserRound aria-hidden="true" size={12} strokeWidth={2} />Personal</span>
-            {personal.map((item) => <Link key={item.route} item={item} route={route} onCurrent={() => setMenu(false)} />)}
-          </div>
+          {sections.map((section) => (
+            <SectionGroup
+              key={section.name}
+              section={section}
+              route={route}
+              folded={collapsed.includes(section.name)}
+              onToggle={() => toggle(section.name)}
+              onCurrent={() => setMenu(false)}
+            />
+          ))}
           </>)}
         </nav>
         <div className="side-foot">

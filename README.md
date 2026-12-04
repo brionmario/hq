@@ -106,6 +106,17 @@ backlog on that list would be a standing false alarm.
 
 Adding a project is three lines under `watch:` and one section in `web/src/App.tsx`.
 
+## The sidebar
+
+One section per track: ThunderID, Medmark and OpenCV, each under its own project's mark.
+A heading is a button, so a section folds away when you are not working on it, and the
+choice is kept per browser like the theme. A section holding the page you are on never
+folds, whatever was remembered: a sidebar that hides where you are has stopped being a map.
+
+The heading carries a count only where one number is true of the whole section - what the
+watch found open on that project. ThunderID has none, because its rows count issues,
+capabilities and pull requests, and a sum of those would count nothing.
+
 ## Theme
 
 The dashboard follows the operating system by default. The top bar carries a light, dark

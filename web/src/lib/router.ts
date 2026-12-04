@@ -24,7 +24,8 @@ export const ROUTES = {
   starters: '/thunderid/good-first-issues',
   audit: '/thunderid/issue-audit',
   about: '/thunderid/how-parity-is-measured',
-  personal: '/personal',
+  medmark: '/medmark/issues',
+  opencv: '/opencv/issues',
 } as const
 
 export const href = (route: string) => `#${route}`

@@ -167,7 +167,7 @@ export function Feed({ title, entries, path, writer }: { title: string; entries:
       "url": "https://…",
       "detail": "Anything worth a second line",
       "kind": "Bug",
-      "project": "which project, for personal entries",
+      "project": "which project the item belongs to",
       "needsAction": true
     }
   ]
@@ -183,7 +183,9 @@ export function Feed({ title, entries, path, writer }: { title: string; entries:
       id: `${entry.date}:${index}`,
       entry,
       item,
-      kicker: item.project ?? item.kind ?? 'Entry',
+      // The label first: the page is already the project, so repeating it above every
+      // row would say nothing. The Today page, which mixes the feeds, does the reverse.
+      kicker: item.kind ?? item.project ?? 'Entry',
       tone: item.needsAction ? ('bad' as const) : undefined,
       title: item.title,
       meta: item.detail ?? '',
@@ -208,6 +210,10 @@ export function Feed({ title, entries, path, writer }: { title: string; entries:
       aside={plural(entries.length, 'day')}
       items={items}
       groups={groups}
+      // Entries with nothing in them are the normal state of a watch over a quiet
+      // repository, and an empty list that says nothing reads as a page that failed to
+      // load. The newest entry's own sentence says it instead, with the day it is true of.
+      empty={<Empty>{entries[0].summary || 'Nothing was recorded.'} Last read {longDate(entries[0].date)}.</Empty>}
       detail={({ entry, item, kicker, tone }) => (
         <>
           <DetailHead kicker={kicker} tone={tone} title={item.title} sub={longDate(entry.date)} />
