@@ -14,7 +14,7 @@
 # Keep `id` stable: it is the column key in the report and in overrides.yaml.
 
 # This tool's own repository, linked from the footer of every page.
-repo_url: https://github.com/brionmario/thunderid-dx-manager
+repo_url: https://github.com/brionmario/hq
 
 product: /Users/brion/Desktop/thunderid/sdk-parity
 product_repo: thunder-id/thunderid
@@ -81,6 +81,8 @@ sdks:
 # CLI when the report is generated. Parity is true of a commit; these are true of a moment,
 # so they are stamped with the generation time rather than a revision.
 github:
+  # Whose dashboard this is. "Needs you" and every "yours" marker are decided against it.
+  me: brionmario
   pull_requests:
     repos:
       - thunder-id/javascript-sdks
@@ -93,6 +95,10 @@ github:
   issues:
     repo: thunder-id/thunderid
     labels: ["Developer Experience"]
+    stale_after_days: 60
+  good_first_issues:
+    repo: thunder-id/thunderid
+    labels: ["good first issue"]
     stale_after_days: 60
 
 # Source files inside the product repo. Changing a path here is how the tool survives an

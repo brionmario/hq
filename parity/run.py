@@ -110,5 +110,7 @@ def load(config_path: Path, sources_root=None):
         "repo_url": cfg.get("repo_url", ""),
         "pull_requests": live["pull_requests"],
         "issues": live["issues"],
+        "good_first_issues": live["good_first_issues"],
+        "me": (cfg.get("github") or {}).get("me", ""),
         "indexes": indexes,
     }

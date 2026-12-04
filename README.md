@@ -1,27 +1,47 @@
-# thunderid-dx-manager
+# hq
 
-Tracks the three things that decide whether building on a ThunderID SDK goes well: whether
-the SDKs can do what the product asks of them, what is in flight, and what is already
-written down as broken.
+A personal work dashboard, read every morning. It pulls three things onto one page:
 
-| Page | What it answers |
-|---|---|
-| Feature parity | Can every SDK handle everything the product can send it? |
-| Pull requests | What is open across the four SDK repositories, and what has gone quiet? |
-| DX issues | What is open in `thunder-id/thunderid` under the Developer Experience label? |
+| Source | What it brings | How it arrives |
+|---|---|---|
+| ThunderID Developer Experience track | SDK feature parity, open pull requests across the SDK repositories, DX issues, good first issues | Measured and read by the scheduled workflow |
+| ThunderID daily issue audit | What the audit job found that day | A JSON file pushed to `feeds/issue-audit/` |
+| Personal projects | Activity logged from a personal Claude account | A JSON file pushed to `feeds/personal/` |
 
-Parity is derived from source and is true of a commit. The other two are read from GitHub
-when the report is generated and are true of a moment, so they are stamped with that time
-rather than a revision.
+**Dashboard:** https://brionmario.github.io/hq/
+
+The Today page opens with what is waiting on a decision: approved pull requests nobody has
+merged, finished work that has gone quiet without a review, and anything a feed marked as
+needing action. That list is derived on every build and never hand-kept.
+
+Parity is derived from source and is true of a commit. Pull requests and issues are read
+from GitHub when the workflow runs and are true of a moment, so they are stamped with that
+time rather than a revision. Feed entries are true of the day in their file name.
+
+## How it is put together
+
+```
+parity/     the analyser: measures parity and reads GitHub, and writes JSON
+snapshots/  one file of parity verdicts per run, kept so runs can be compared
+feeds/      one folder per outside source, one JSON file per day (see feeds/README.md)
+web/        the dashboard: Vite, React and TypeScript, built to static files
+```
+
+The analyser writes `web/public/data/parity.json`. `web/scripts/build-data.mjs` adds
+`history.json` from the snapshots and `feeds.json` from the feeds. The app fetches those
+three files and renders everything from them, so nothing on the page is typed in by hand.
+
+The workflow in `.github/workflows/dashboard.yml` runs every day at 00:30 UTC, and again on
+a push to `web/`, `feeds/`, `parity/` or the configuration. It deploys to GitHub Pages.
+
+## SDK parity
 
 A flow is assembled from executors and rendered from elements the server sends to the
 client. If the server can emit something an SDK does not handle, an application built on
 that SDK breaks at the point the user hits that step, and nothing before then says so.
-This repository finds those before a user does.
+The parity page finds those before a user does.
 
-**Report:** https://brionmario.github.io/thunderid-dx-manager/
-
-## What it measures
+### What it measures
 
 Six axes, all discovered from source on every run rather than kept in a list:
 
@@ -46,14 +66,14 @@ they were considered.
 
 ## Theme
 
-The report follows the operating system by default. The masthead carries an Auto / Light /
+The dashboard follows the operating system by default. The masthead carries an Auto / Light /
 Dark control that overrides it in either direction, remembered per browser. The choice is
 stamped on the page before it paints, so switching does not flash the other theme first, and
 a browser that blocks site data simply falls back to the system setting.
 
 ## The detail view
 
-Select any row in the report to expand it. A verdict on its own cannot be acted on, so the
+Select any row in the parity matrix to expand it. A verdict on its own cannot be acted on, so the
 detail says what the verdict is made of:
 
 - **What the capability needs.** Each artifact the SDK must have - an input type to render,
@@ -95,11 +115,11 @@ every part and the report does not pretend to know which absences are deliberate
 Nothing is scored *Supported* without evidence. An unproven pass is worse than an open
 question, because it closes a gap nobody then looks at.
 
-## What changed since last week
+## What changed since the last run
 
-The dashboard rebuilds every Monday at 06:00 UTC and commits its verdicts to
-`snapshots/<date>.json`, so the next run has something to compare against. The parity page
-then opens with what moved, in two kinds that are not the same thing:
+Each run commits its verdicts to `snapshots/<date>.json` when any of them changed, so the
+next run has something to compare against. The Today page then says what moved, in two
+kinds that are not the same thing:
 
 - **Regressions.** A capability an SDK handled before and does not handle now. This is a
   break, and the run raises a workflow warning for each one.
@@ -108,29 +128,33 @@ then opens with what moved, in two kinds that are not the same thing:
 
 Improvements and capabilities no longer discovered are reported quietly below those.
 
-A snapshot holds verdicts only, not evidence, because it is written every week and kept
+A snapshot holds verdicts only, not evidence, because it is written on every change and kept
 forever while the file paths behind a verdict churn without the verdict changing. Each is
 about 28KB, so a year of them is under two megabytes. Keeping all of them means a comparison
-can be made over any span, not only against last week:
+can be made over any span, not only against the previous run:
 
 ```sh
-python3 -m parity --baseline snapshots/2026-08-04.json --html out/index.html
+python3 -m parity --baseline snapshots/2026-08-04.json
 ```
 
-A regression is a warning rather than a failure: the run still publishes the report that
+A regression is a warning rather than a failure: the run still publishes the dashboard that
 documents the break. `--fail-on-regression` makes it an error where that is wanted.
 
 ## Running it
 
 ```sh
 pip install -r requirements.txt
-python3 -m parity --html out/index.html --json out/parity.json
+python3 -m parity --json web/public/data/parity.json
+
+cd web
+npm install
+npm run dev
 ```
 
-That writes the three pages, the explainer at `how-it-works.html`, and the machine-readable
-report. The two live pages go through the `gh` CLI, so they need it installed and logged in;
-if a call fails the page says so and a warning goes to the top rather than the section
-quietly reading zero.
+The first command measures parity and reads GitHub. The live lists go through the `gh` CLI,
+so they need it installed and logged in; if a call fails the page says so and a warning
+goes to the top rather than the section quietly reading zero. `npm run dev` and
+`npm run build` both assemble `history.json` and `feeds.json` first.
 
 Point `parity.config.yaml` at your checkouts first. It is the only configuration file, and
 the workflow uses the same one with `--sources-root`: a separate CI copy drifted once and
@@ -175,6 +199,7 @@ file cannot quietly rot.
 parity/product.py   discovery: what the product can ask for
 parity/sdk.py       evidence: what each SDK demonstrably handles
 parity/analyze.py   the join, and the verdict rules
-parity/report.py    the HTML report
+parity/github.py    the live side: pull requests and issues, through the gh CLI
+parity/snapshot.py  one run's verdicts, and the difference between two runs
 catalogue/          the overrides described above
 ```

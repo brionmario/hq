@@ -1,4 +1,5 @@
-"""Collects the live side of the dashboard: open pull requests and DX issues.
+"""Collects the live side of the dashboard: open pull requests, DX issues and good first
+issues.
 
 Parity is derived from source and is true of a commit. These two are true of a moment, so
 they are fetched when the report is generated and stamped with that time. Everything goes
@@ -68,7 +69,8 @@ def pull_requests(repos, stale_after=14) -> list:
     return out
 
 
-ISSUE_FIELDS = "number,title,labels,milestone,assignees,createdAt,updatedAt,url,comments"
+ISSUE_FIELDS = ("number,title,labels,milestone,assignees,author,createdAt,updatedAt,"
+                "url,comments")
 
 
 def issues(repo, labels, stale_after=60) -> list:
@@ -91,6 +93,7 @@ def issues(repo, labels, stale_after=60) -> list:
             "priority": next((n for n in names if n.startswith("Priority/")), ""),
             "milestone": (issue.get("milestone") or {}).get("title", ""),
             "assignees": [a["login"] for a in issue.get("assignees") or []],
+            "author": (issue.get("author") or {}).get("login", "unknown"),
             # gh returns the comment objects here, not a count.
             "comments": len(issue.get("comments") or []),
             "opened_days": _age_days(issue["createdAt"]),
@@ -108,7 +111,8 @@ def collect(cfg) -> dict:
     can read one repository may not read another.
     """
     gh_cfg = (cfg or {}).get("github") or {}
-    result = {"pull_requests": None, "issues": None, "errors": []}
+    result = {"pull_requests": None, "issues": None, "good_first_issues": None,
+              "errors": []}
 
     prs = gh_cfg.get("pull_requests") or {}
     if prs.get("repos"):
@@ -125,5 +129,13 @@ def collect(cfg) -> dict:
                 iss["repo"], iss.get("labels") or [], iss.get("stale_after_days", 60))
         except Exception as exc:
             result["errors"].append(f"Issues could not be fetched: {exc}")
+
+    gfi = gh_cfg.get("good_first_issues") or {}
+    if gfi.get("repo"):
+        try:
+            result["good_first_issues"] = issues(
+                gfi["repo"], gfi.get("labels") or [], gfi.get("stale_after_days", 60))
+        except Exception as exc:
+            result["errors"].append(f"Good first issues could not be fetched: {exc}")
 
     return result

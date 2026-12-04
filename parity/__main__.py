@@ -1,4 +1,4 @@
-"""Command line entry point: python3 -m parity [--html out/index.html] [--json out/parity.json]"""
+"""Command line entry point: python3 -m parity [--json web/public/data/parity.json]"""
 
 from __future__ import annotations
 
@@ -43,10 +43,16 @@ def to_json(result):
     return {
         "generated": result["generated"],
         "product": result["product"],
-        "sdks": result["sdks"],
+        # `units` is every package in the repository, so the page can draw the ones that do
+        # not carry a part as well as the ones that do.
+        "sdks": [{**s, "units": result["indexes"][s["id"]].units()} for s in result["sdks"]],
+        "repoUrl": result.get("repo_url", ""),
+        "me": result.get("me", ""),
+        "warnings": result.get("warnings", []),
         "staleOverrides": result["stale_overrides"],
         "pullRequests": result.get("pull_requests"),
         "issues": result.get("issues"),
+        "goodFirstIssues": result.get("good_first_issues"),
         "capabilities": [
             {
                 "axis": r.capability.axis,
@@ -57,6 +63,7 @@ def to_json(result):
                 "required": r.capability.required,
                 "clientFacing": r.capability.client_facing,
                 "notes": r.capability.notes,
+                "scored": getattr(r, "scored", True),
                 "inputs": [{"identifier": i, "type": t} for i, t in r.capability.inputs],
                 "sdks": {
                     sid: {
@@ -85,8 +92,8 @@ def main():
     ap.add_argument("--sources-root", metavar="DIR",
                     help="look for every repo under DIR, named after its upstream")
     ap.add_argument("--axis", choices=list(AXES), help="limit the text summary to one axis")
-    ap.add_argument("--html", metavar="PATH", help="write the HTML report")
-    ap.add_argument("--json", metavar="PATH", help="write the machine-readable report")
+    ap.add_argument("--json", metavar="PATH",
+                    help="write the data the dashboard in web/ renders")
     ap.add_argument("--quiet", action="store_true", help="suppress the text summary")
     ap.add_argument("--snapshot", metavar="PATH",
                     help="write this run's verdicts, for a later run to compare against")
@@ -120,19 +127,6 @@ def main():
         p = Path(args.json); p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(to_json(result), indent=2))
         print(f"\nwrote {p}")
-
-    if args.html:
-        from .report import render, render_about, render_issues, render_pulls
-        p = Path(args.html); p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(render(result))
-        print(f"wrote {p}")
-        # The explainer is a sibling page, linked from every footer.
-        for name, fn in (("pull-requests.html", render_pulls),
-                         ("issues.html", render_issues),
-                         ("how-it-works.html", render_about)):
-            sibling = p.parent / name
-            sibling.write_text(fn(result))
-            print(f"wrote {sibling}")
 
     if args.snapshot:
         sp = Path(args.snapshot); sp.parent.mkdir(parents=True, exist_ok=True)

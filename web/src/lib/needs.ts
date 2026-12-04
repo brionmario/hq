@@ -1,0 +1,112 @@
+import type { Data, PullRequest } from './data'
+
+export type NeedKind = 'merge' | 'stalled' | 'no-review' | 'review' | 'feed'
+
+export interface Need {
+  kind: NeedKind
+  label: string
+  title: string
+  links: { text: string; url: string }[]
+  note: string
+  age: string
+  urgent?: boolean
+}
+
+// The same change usually lands as one pull request per SDK repository, with the title
+// reworded for each. Grouping on the author and the start of the title keeps those on one
+// row, which is how they are reviewed and merged.
+function grouped(prs: PullRequest[]): PullRequest[][] {
+  const groups = new Map<string, PullRequest[]>()
+  for (const pr of prs) {
+    const key = `${pr.author}:${pr.title.slice(0, 32).toLowerCase()}`
+    groups.set(key, [...(groups.get(key) ?? []), pr])
+  }
+  return [...groups.values()]
+}
+
+const link = (pr: PullRequest) => ({ text: `${pr.repo}#${pr.number}`, url: pr.url })
+
+function span(values: number[]): string {
+  const low = Math.min(...values)
+  const high = Math.max(...values)
+  return low === high ? `${low} d` : `${low}–${high} d`
+}
+
+/** What is waiting on a decision, most actionable first. Derived, never hand-listed. */
+export function needs({ parity, feeds }: Data): Need[] {
+  const me = parity.me ?? ''
+  const prs = (parity.pullRequests ?? []).filter((pr) => !pr.draft)
+  const out: Need[] = []
+
+  // Approved and still open: the only thing left is to merge it.
+  for (const group of grouped(prs.filter((pr) => pr.review === 'APPROVED'))) {
+    const mine = group[0].author === me
+    out.push({
+      kind: 'merge',
+      label: 'Merge',
+      title: group[0].title,
+      links: group.map(link),
+      note: `${mine ? 'yours' : group[0].author} · approved${group.length > 1 ? ` in all ${group.length}` : ''}`,
+      age: `idle ${span(group.map((pr) => pr.idle_days))}`,
+    })
+  }
+
+  // Someone else's finished work that has gone quiet without a review.
+  const stalled = prs.filter((pr) => pr.stale && pr.review !== 'APPROVED' && pr.author !== me)
+  for (const group of grouped(stalled)) {
+    out.push({
+      kind: 'stalled',
+      label: 'Stalled',
+      title: group[0].title,
+      links: group.map(link),
+      note: `${group[0].author} · no review yet`,
+      age: `open ${span(group.map((pr) => pr.opened_days))}`,
+      urgent: true,
+    })
+  }
+
+  const unreviewed = prs.filter((pr) => pr.stale && pr.review !== 'APPROVED' && pr.author === me)
+  if (unreviewed.length) {
+    out.push({
+      kind: 'no-review',
+      label: 'No review',
+      title:
+        unreviewed.length === 1
+          ? unreviewed[0].title
+          : `${unreviewed.length} of your pull requests have gone quiet without a review`,
+      links: unreviewed.map(link),
+      note: 'yours · waiting on a reviewer',
+      age: `idle ${span(unreviewed.map((pr) => pr.idle_days))}`,
+    })
+  }
+
+  // Opened in the last couple of days by someone else, so a first look is still timely.
+  const fresh = prs.filter((pr) => pr.opened_days <= 2 && pr.author !== me && pr.review !== 'APPROVED')
+  for (const group of grouped(fresh)) {
+    out.push({
+      kind: 'review',
+      label: 'Review',
+      title: group[0].title,
+      links: group.map(link),
+      note: `${group[0].author} · new`,
+      age: `open ${span(group.map((pr) => pr.opened_days))}`,
+    })
+  }
+
+  // Anything a feed marked as needing action, from the most recent entry of each source.
+  for (const [source, entries] of Object.entries(feeds)) {
+    for (const item of entries[0]?.items ?? []) {
+      if (!item.needsAction) continue
+      out.push({
+        kind: 'feed',
+        label: source === 'issue-audit' ? 'Audit' : 'Personal',
+        title: item.title,
+        links: item.url ? [{ text: 'open', url: item.url }] : [],
+        note: [item.project ?? item.kind, item.detail].filter(Boolean).join(' · '),
+        age: entries[0].date,
+      })
+    }
+  }
+
+  return out
+}

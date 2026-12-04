@@ -12,37 +12,38 @@ handle one, an application built on it breaks at that step and nothing earlier s
 ## Generate
 
 ```sh
-python3 -m parity --html out/index.html --json out/parity.json
+python3 -m parity --json web/public/data/parity.json
 ```
 
 Add `--axis executor|input|element|surface|config|extra` for one axis as a text table, and
-`--quiet` to suppress the text summary. Read `out/parity.json` rather than scraping the
-HTML when you need the data.
+`--quiet` to suppress the text summary. Read `web/public/data/parity.json` when you need
+the data; the dashboard in `web/` renders from that file and nothing else is generated.
 
-`--html` writes the dashboard and `how-it-works.html` beside it. The explainer is generated
-from the same code, so an answer about how a verdict is reached belongs there, not in a
-comment on the dashboard.
+To see it, run `npm run dev` in `web/`. How a verdict is reached is explained on the
+dashboard's own "How parity is measured" page (`web/src/pages/About.tsx`), so an answer
+about that belongs there, not in a comment on the matrix.
 
 If a checkout is missing, the run stops and names the path. Fix `parity.config.yaml`; do
 not comment an SDK out, because a dropped column reads as "no gaps here".
 
 The counts above the tables filter them: *short in at least one SDK*, *supported by no
-SDK*, *with no detector yet*. In `out/parity.json` the same subsets are a capability whose
+SDK*, *with no detector yet*. In `web/public/data/parity.json` the same subsets are a capability whose
 `sdks` values are all `missing`, and one whose values are all `unknown`.
 
 ## The live pages
 
-`pull-requests.html` and `issues.html` are read from GitHub at generation time through the
-`gh` CLI, and are in `out/parity.json` under `pullRequests` and `issues`. An idle pull
+Pull requests, DX issues and good first issues are read from GitHub at generation time
+through the `gh` CLI, and are in `web/public/data/parity.json` under `pullRequests`,
+`issues` and `goodFirstIssues`. An idle pull
 request and an unassigned issue are findings in their own right; a change open in one SDK
 repository and nowhere else is the parity page's problem arriving early.
 
 If a live section says it could not be read, that is a failed call, not an empty result.
 Never report it as "nothing open".
 
-## What changed since last week
+## What changed since the last run
 
-`snapshots/` holds one file of verdicts per weekly run. Compare against any of them:
+`snapshots/` holds one file of verdicts per run. Compare against any of them:
 
 ```sh
 python3 -m parity --baseline snapshots/2026-08-04.json --quiet
@@ -68,7 +69,7 @@ percentage as a regression: the denominator grows whenever the product does.
 
 ## Reading the detail
 
-Each row in the HTML expands. In `out/parity.json` the same thing is `sdks.<id>.parts` (each
+Each row in the HTML expands. In `web/public/data/parity.json` the same thing is `sdks.<id>.parts` (each
 artifact the capability needs, with `found` and `evidence`), `sdks.<id>.tests` (that SDK's
 own suite) and the row's product-suite references.
 
