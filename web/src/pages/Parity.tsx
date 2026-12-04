@@ -1,5 +1,7 @@
+import { Listbox, ListboxItem } from '@ui-sdk/react/listbox'
 import { Fragment, useMemo, useState } from 'react'
-import { Empty, Filters, ParitySummary, SectionHead, StatusMark } from '../components/common'
+import { Empty, ParitySummary, SectionHead, StatusMark } from '../components/common'
+import { SidebarContent } from '../components/Shell'
 import { AXES, type Capability, type Data, type Finding, type Sdk } from '../lib/data'
 import { href, ROUTES } from '../lib/router'
 
@@ -95,21 +97,29 @@ function Detail({ cap, sdks }: { cap: Capability; sdks: Sdk[] }) {
 
 type Show = 'all' | 'gaps' | 'nobody' | 'untested'
 
+const SHOWS: { id: Show; label: string; match: (cap: Capability) => boolean }[] = [
+  { id: 'gaps', label: 'Gaps', match: isGap },
+  { id: 'nobody', label: 'Supported by no SDK', match: isTotalGap },
+  { id: 'untested', label: 'No E2E', match: (cap) => suitesCovering(cap) === 0 },
+  { id: 'all', label: 'Everything', match: () => true },
+]
+
 export function Parity({ data }: { data: Data }) {
   const { parity } = data
   // Unscored rows are kept: they read as not applicable, which shows they were considered.
   const caps = useMemo(() => parity.capabilities, [parity])
   const [show, setShow] = useState<Show>('gaps')
+  // One axis at a time: six tables on one page is more than can be read at once.
+  const [view, setView] = useState('overview')
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState<Set<string>>(new Set())
 
   const matches = (cap: Capability) => {
     if (query && !cap.name.toLowerCase().includes(query.toLowerCase())) return false
-    if (show === 'gaps') return isGap(cap)
-    if (show === 'nobody') return isTotalGap(cap)
-    if (show === 'untested') return suitesCovering(cap) === 0
-    return true
+    return SHOWS.find((option) => option.id === show)?.match(cap) ?? true
   }
+  const axes = Object.entries(AXES).filter(([axis]) => caps.some((c) => c.axis === axis))
+  const shows = SHOWS.find((option) => option.id === show)!
   const visible = caps.filter(matches)
   const toggle = (uid: string) => {
     const next = new Set(open)
@@ -125,32 +135,84 @@ export function Parity({ data }: { data: Data }) {
         title="SDK parity"
         aside={<>product <span className="mono">{parity.product.commit}</span> · {parity.generated} · <a href={href(ROUTES.about)}>how this is measured</a></>}
       />
-      <section className="panel">
-        <ParitySummary data={data} />
-      </section>
+      <SidebarContent>
+        <span className="side-title">SDK parity</span>
+        <div className="rail-group">
+          <span className="rail-name" id="parity-view">View</span>
+          <Listbox className="rail-group" aria-labelledby="parity-view" value={view} onValueChange={(next) => next && setView(next as string)}>
+            <ListboxItem value="overview" label="Overview" className="queue"><span>Overview</span></ListboxItem>
+            {axes.map(([axis, title]) => (
+              <ListboxItem key={axis} value={axis} label={title} className="queue">
+                <span>{title}</span>
+                <span className="mono dim">{caps.filter((c) => c.axis === axis && shows.match(c)).length}</span>
+              </ListboxItem>
+            ))}
+          </Listbox>
+        </div>
+        <div className="rail-group">
+          <span className="rail-name" id="parity-show">Show</span>
+          <Listbox className="rail-group" aria-labelledby="parity-show" value={show} onValueChange={(next) => next && setShow(next as Show)}>
+            {SHOWS.map((option) => (
+              <ListboxItem key={option.id} value={option.id} label={option.label} className="queue">
+                <span>{option.label}</span>
+                <span className="mono dim">{caps.filter(option.match).length}</span>
+              </ListboxItem>
+            ))}
+          </Listbox>
+        </div>
+      </SidebarContent>
 
+      {view === 'overview' && (
+        <>
+          <section className="panel">
+            <ParitySummary data={data} />
+          </section>
+          <section className="panel">
+            <SectionHead title="By axis" aside="select an axis to open its capabilities" />
+            <div className="scroll-x">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Axis</th>
+                    <th scope="col" className="num">Capabilities</th>
+                    <th scope="col" className="num">With a gap</th>
+                    <th scope="col" className="num">No SDK</th>
+                    <th scope="col" className="num">No E2E</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {axes.map(([axis, title]) => {
+                    const rows = caps.filter((c) => c.axis === axis)
+                    return (
+                      <tr key={axis}>
+                        <th scope="row" className="plain"><button type="button" className="disclose" onClick={() => setView(axis)}>{title}</button></th>
+                        <td className="num mono">{rows.length}</td>
+                        <td className="num mono">{rows.filter(isGap).length}</td>
+                        <td className="num mono">{rows.filter(isTotalGap).length}</td>
+                        <td className="num mono">{rows.filter((c) => suitesCovering(c) === 0).length}</td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </>
+      )}
+
+      {view !== 'overview' && (
       <section className="panel">
         <div className="toolbar">
-          <Filters
-            label="Show"
-            value={show}
-            onChange={setShow}
-            options={[
-              { value: 'gaps', label: 'Gaps', count: caps.filter(isGap).length },
-              { value: 'nobody', label: 'Supported by no SDK', count: caps.filter(isTotalGap).length },
-              { value: 'untested', label: 'No E2E', count: caps.filter((c) => suitesCovering(c) === 0).length },
-              { value: 'all', label: 'All', count: caps.length },
-            ]}
-          />
+          <span className="strong">{AXES[view]} <span className="dim small">· {shows.label.toLowerCase()}</span></span>
           <label className="search">
             <span className="sr-only">Filter capabilities by name</span>
             <input type="search" placeholder="Filter by name" value={query} onChange={(e) => setQuery(e.target.value)} />
           </label>
         </div>
 
-        {visible.length === 0 && <Empty>No capability matches.</Empty>}
+        {visible.filter((c) => c.axis === view).length === 0 && <Empty>No capability matches.</Empty>}
 
-        {Object.entries(AXES).map(([axis, title]) => {
+        {Object.entries(AXES).filter(([axis]) => axis === view).map(([axis, title]) => {
           const rows = visible.filter((c) => c.axis === axis).sort((a, b) => Number(isGap(b)) - Number(isGap(a)) || a.name.localeCompare(b.name))
           if (!rows.length) return null
           return (
@@ -198,8 +260,9 @@ export function Parity({ data }: { data: Data }) {
           )
         })}
       </section>
+      )}
 
-      {parity.staleOverrides.length > 0 && (
+      {view === 'overview' && parity.staleOverrides.length > 0 && (
         <section className="panel">
           <SectionHead title="Stale overrides" aside={<span className="mono">{parity.staleOverrides.length}</span>} />
           <p className="lede">These are named in <code>catalogue/overrides.yaml</code> and no longer exist upstream. Usually a rename.</p>

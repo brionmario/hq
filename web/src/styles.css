@@ -1861,3 +1861,17 @@ main:has(> .inbox) {
     color: CanvasText;
   }
 }
+
+/* The parity sub-nav holds two short lists, each under its own label. */
+.side-slot .rail-group .rail-group {
+  gap: 2px;
+}
+.toolbar {
+  justify-content: space-between;
+}
+.axis > h2 {
+  display: none;
+}
+.panel > .axis {
+  margin-bottom: 0;
+}
