@@ -101,6 +101,28 @@ github:
     labels: ["good first issue"]
     stale_after_days: 60
 
+# The weekly watch over the personal projects. These are not measured against anything -
+# there is no parity question to ask of a resume builder - so they are not SDK entries and
+# need no checkout. `python3 -m watch` reads their open issues through the same gh CLI and
+# writes one feed file per project to feeds/<feed>/, which is the documented way an outside
+# source reaches the dashboard.
+#
+# Weekly rather than daily on purpose: a personal repository does not move between Tuesday
+# and Wednesday, and an entry every day saying so would train the eye to skip the feed.
+#
+# `feed` is the folder under feeds/ and the key the sidebar section reads. Keep it stable:
+# renaming it starts a new, empty feed and orphans every entry written so far.
+watch:
+  # Days without activity before an issue is called out as idle on its own line.
+  stale_after_days: 30
+  repos:
+    - repo: brionmario/medmark
+      label: Medmark
+      feed: medmark
+    - repo: brionmario/opencv
+      label: OpenCV
+      feed: opencv
+
 # Source files inside the product repo. Changing a path here is how the tool survives an
 # upstream refactor, rather than by editing the extractors.
 sources:

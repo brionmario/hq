@@ -6,8 +6,12 @@ has its own folder and writes one JSON file per day, named for the date:
 ```
 feeds/
   issue-audit/2026-12-04.json   written by the ThunderID daily issue audit job
-  personal/2026-12-04.json      written from a personal Claude account
+  medmark/2026-12-04.json       written every Monday by `python3 -m watch`
+  opencv/2026-12-04.json        written every Monday by `python3 -m watch`
 ```
+
+A source writes as often as it has something new to say: the audit is daily, the project
+watch is weekly. The file name is the day it was written either way.
 
 Pushing a file rebuilds the site. A new folder is a new source: it is read without any
 change to the app, though it only gets a page of its own once one is added in `web/`.
@@ -24,7 +28,7 @@ change to the app, though it only gets a page of its own once one is added in `w
       "url": "https://example.com/optional-link",
       "detail": "Anything worth a second line",
       "kind": "Bug",
-      "project": "which project, for personal entries",
+      "project": "which project the item belongs to",
       "needsAction": true
     }
   ]

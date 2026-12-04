@@ -12,9 +12,11 @@ A personal work dashboard, read every morning. It pulls three things onto one pa
 
 | Source | What it brings | How it arrives |
 |---|---|---|
-| ThunderID Developer Experience track | SDK feature parity, open pull requests across the SDK repositories, DX issues, good first issues | Measured and read by the scheduled workflow |
+| ThunderID Developer Experience track | SDK feature parity, open pull requests across the SDK repositories, DX issues, good first issues | Measured and read by the daily workflow |
 | ThunderID daily issue audit | What the audit job found that day | A JSON file pushed to `feeds/issue-audit/` |
-| Personal projects | Activity logged from a personal Claude account | A JSON file pushed to `feeds/personal/` |
+| Medmark and OpenCV | What is open on each personal project, and what nobody has answered | Read every Monday by the weekly workflow into `feeds/medmark/` and `feeds/opencv/` |
+
+The sidebar carries one section per track: ThunderID, Medmark and OpenCV.
 
 **Dashboard:** https://brionmario.github.io/hq/
 
@@ -30,6 +32,7 @@ time rather than a revision. Feed entries are true of the day in their file name
 
 ```
 parity/     the analyser: measures parity and reads GitHub, and writes JSON
+watch/      the weekly watch over the personal projects, which writes a feed
 snapshots/  one file of parity verdicts per run, kept so runs can be compared
 feeds/      one folder per outside source, one JSON file per day (see feeds/README.md)
 web/        the dashboard: Vite, React and TypeScript, built to static files
@@ -41,6 +44,8 @@ three files and renders everything from them, so nothing on the page is typed in
 
 The workflow in `.github/workflows/dashboard.yml` runs every day at 00:30 UTC, and again on
 a push to `web/`, `feeds/`, `parity/` or the configuration. It deploys to GitHub Pages.
+`.github/workflows/project-issues.yml` is the second clock: it runs the weekly watch
+described below and asks the first one to publish the result.
 
 ## SDK parity
 
@@ -71,6 +76,35 @@ whether it emits `USER_INPUT_REQUIRED` or `EXTERNAL_REDIRECTION`, following Go s
 embedding so `GithubOAuthExecutor` inherits the verdict from the OAuth executor it wraps.
 The other executors are carried in the report marked *not applicable*, so you can see that
 they were considered.
+
+## The weekly watch
+
+`watch/` reads the open issues on the personal projects named under `watch:` in
+`parity.config.yaml` and writes one feed file per project:
+
+```sh
+python3 -m watch              # writes feeds/<feed>/<today>.json for each project
+python3 -m watch --print      # writes nothing; prints what it would write
+```
+
+It is deliberately a different tool on a different clock from the analyser:
+
+- **It needs nothing on disk.** No source checkout, no parity measurement. A failing
+  analyser should not hold up a read that takes a few seconds, and the reverse.
+- **Weekly, not daily.** A personal repository does not move between Tuesday and
+  Wednesday. An entry every day saying nothing is open would train the eye to skip the
+  feed, which is the one failure a dashboard cannot recover from.
+- **A failed read writes nothing.** The feed format has no way to say *could not ask*, and
+  an entry reading "nothing open" is believed. The run exits non-zero instead and last
+  week's entry stays the newest, which is at least true of a stated date.
+
+Each issue becomes one item: its first label as the kind, how long it has been open, how
+long it has been idle, who has it, and who opened it. One is marked `needsAction`, and so
+listed under **Needs you** on the Today page, only when somebody else opened it and nobody
+has replied. An idle issue of your own is a backlog rather than a thing to do today, and a
+backlog on that list would be a standing false alarm.
+
+Adding a project is three lines under `watch:` and one section in `web/src/App.tsx`.
 
 ## Theme
 
@@ -209,5 +243,6 @@ parity/sdk.py       evidence: what each SDK demonstrably handles
 parity/analyze.py   the join, and the verdict rules
 parity/github.py    the live side: pull requests and issues, through the gh CLI
 parity/snapshot.py  one run's verdicts, and the difference between two runs
+watch/run.py        the weekly watch: open issues on the personal projects, as a feed
 catalogue/          the overrides described above
 ```

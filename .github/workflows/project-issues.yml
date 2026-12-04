@@ -1,0 +1,106 @@
+# Reads the open issues on the personal project repositories once a week and commits one
+# feed file per project.
+#
+# Separate from the Dashboard workflow because it needs none of what that one needs: no
+# source checkouts, no analyser, no Pages deployment - only the gh CLI and a few seconds.
+# It is also on a different clock. Parity is measured every morning because the product
+# moves every day; a personal repository does not, so a daily entry saying "nothing open"
+# would train the eye to skip the feed. Monday morning is the useful cadence: the week's
+# first read of the dashboard shows what came in while nobody was looking.
+#
+# Nothing from the watched repositories is executed. Their issues are read through the gh
+# CLI and written out as text.
+
+name: Project issues
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # Mondays, 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      date:
+        description: Stamp the entries with this date instead of today (YYYY-MM-DD)
+      rebuild:
+        description: Ask the Dashboard workflow to publish the result
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths:
+      - "watch/**"
+      - ".github/workflows/project-issues.yml"
+
+permissions:
+  contents: write   # the run commits the week's entries
+
+# A second run must never interleave with the commit of the first.
+concurrency:
+  group: project-issues
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      # The same parity.config.yaml the analyser uses: its `watch:` section names the
+      # repositories and the feed folder each one writes to. A read that fails writes
+      # nothing and exits non-zero, because the feed format cannot say "could not ask" and
+      # an entry reading "nothing open" would be believed.
+      - name: Read the open issues
+        env:
+          GH_TOKEN: ${{ secrets.SOURCES_TOKEN || github.token }}
+        run: python3 -m watch ${{ inputs.date && format('--date {0}', inputs.date) || '' }}
+
+      - name: Commit the week
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feeds
+
+          # Staged rather than working-tree: a new week's file is untracked, and git diff
+          # does not see untracked files, so nothing would ever be committed.
+          if git diff --cached --quiet -- feeds; then
+            echo "this week is already recorded; nothing to commit"
+            exit 0
+          fi
+
+          git commit --quiet -m "Record the project issue watch for $(date -u +%Y-%m-%d)"
+
+          # Two runs can finish close enough together that the second is rejected as
+          # non-fast-forward. The commit touches only this run's own output, so replaying
+          # it on the new tip is all a retry needs.
+          for attempt in 1 2 3; do
+            if git push --quiet; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              git --no-pager show --stat --oneline HEAD
+              exit 0
+            fi
+            echo "push rejected on attempt $attempt; replaying on the new tip"
+            git pull --rebase --quiet origin main
+          done
+          echo "::error::could not push the week's entries after three attempts"
+          exit 1
+
+      # A push made with GITHUB_TOKEN does not start another workflow, so the Dashboard
+      # workflow's push-on-feeds trigger will not see this commit. Asking it directly is
+      # the exception the API allows. If that fails the page is not lost, only late: the
+      # daily run at 00:30 UTC picks the entries up like any other change.
+      - name: Publish it
+        # Compared against the string: on a scheduled run `inputs.rebuild` is empty, and an
+        # empty value compares equal to `false`, which would skip the publish on exactly
+        # the runs that matter most.
+        if: steps.commit.outputs.pushed == 'true' && inputs.rebuild != 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run dashboard.yml --repo "$GITHUB_REPOSITORY" \
+            || echo "::warning::could not start the Dashboard workflow; the entries publish with tomorrow's run"
