@@ -1,4 +1,5 @@
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
+import { UserRound } from 'lucide-react'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { href, ROUTES } from '../lib/router'
@@ -89,6 +90,18 @@ function ThemePicker() {
   )
 }
 
+// The ThunderID mark, inlined so its dark stroke can follow the theme: the navy it is
+// drawn in would disappear against the dark sidebar.
+function ThunderIdMark() {
+  return (
+    <svg className="thunderid-mark" aria-hidden="true" width="10" height="12" viewBox="0 0 207 257" fill="none">
+      <path className="thunderid-mark-ink" d="M55.4763 26.4391L58.8866 0H0V26.4391H55.4763Z" />
+      <path fill="#3688FF" d="M39.8438 147.407L49.5455 72.2839H4.9909e-05V256.743H60.5602L80.048 147.407H39.8438Z" />
+      <path fill="#3688FF" d="M192.42 59.361C182.782 40.2307 168.929 25.5705 150.903 15.3381C145.501 12.2662 139.761 9.6605 133.703 7.5208L115.401 103.702H159.757L76.2987 256.743H83.3735C109.449 256.743 131.69 251.574 150.14 241.236C168.569 230.897 182.634 216.131 192.356 196.959C202.058 177.765 206.909 154.8 206.909 128.043C206.909 101.286 202.079 78.5123 192.441 59.3821L192.42 59.361Z" />
+    </svg>
+  )
+}
+
 function Link({ item, route, onCurrent }: { item: NavItem; route: string; onCurrent?: () => void }) {
   // Choosing the section that is already open is how its filters come back: the address
   // does not change, so nothing else would tell the sidebar to drill in again.
@@ -149,11 +162,11 @@ export function Shell({ route, title, today, thunderid, personal, feeds, stamp, 
             <Link item={today} route={route} />
           </div>
           <div className="side-group">
-            <span className="side-name">ThunderID</span>
+            <span className="side-name has-mark"><ThunderIdMark />ThunderID</span>
             {thunderid.map((item) => <Link key={item.route} item={item} route={route} onCurrent={() => setMenu(false)} />)}
           </div>
           <div className="side-group">
-            <span className="side-name">Personal</span>
+            <span className="side-name has-mark"><UserRound aria-hidden="true" size={12} strokeWidth={2} />Personal</span>
             {personal.map((item) => <Link key={item.route} item={item} route={route} onCurrent={() => setMenu(false)} />)}
           </div>
           </>)}

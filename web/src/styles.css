@@ -1875,3 +1875,26 @@ main:has(> .inbox) {
 .panel > .axis {
   margin-bottom: 0;
 }
+
+/* ----------------------------------------------------------- ThunderID mark */
+
+.side-name.has-mark {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.thunderid-mark {
+  flex: 0 0 auto;
+}
+/* The mark's own navy on light; the text colour on dark, where navy would vanish. */
+.thunderid-mark-ink {
+  fill: #05213f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .thunderid-mark-ink {
+    fill: var(--text);
+  }
+}
+:root[data-theme='dark'] .thunderid-mark-ink {
+  fill: var(--text);
+}
