@@ -1988,3 +1988,286 @@ main:has(> .inbox) {
 :root[data-theme='light'] .mark-on-dark {
   display: none;
 }
+
+/* ------------------------------------------------------ list rows, GitHub-style */
+
+/* A row reads the way a GitHub issue row does: state mark, a title that wraps instead of
+   truncating, labels in their own colours, then one quiet line of facts. Label colour is
+   the one place colour is not a status here; it is GitHub's own and people know it. */
+.inbox-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 10px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.inbox-row:not(:has(.row-icon)) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.row-icon {
+  display: flex;
+  padding-top: 3px;
+}
+.state-open {
+  color: var(--good);
+}
+.state-quiet {
+  color: var(--text-dim);
+}
+.row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.inbox-row-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.inbox-row .row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  white-space: normal;
+  overflow: visible;
+}
+.row-meta .mono {
+  font-size: 12px;
+}
+.with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.with-icon svg {
+  flex: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.chip,
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.chip {
+  --c: var(--text-dim);
+  /* Pulled toward the text colour so a pale or a very dark label stays legible on both themes. */
+  color: color-mix(in oklab, var(--c) 62%, var(--text));
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  border-color: color-mix(in srgb, var(--c) 38%, transparent);
+}
+.pill {
+  --c: var(--text-dim);
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  border-color: color-mix(in srgb, var(--c) 35%, transparent);
+}
+.pill-open,
+.pill-good {
+  --c: var(--good);
+}
+.pill-bad {
+  --c: var(--bad);
+}
+.pill-info {
+  --c: var(--info);
+}
+
+.avatar {
+  flex: none;
+  border-radius: 50%;
+  background: var(--track);
+  box-shadow: 0 0 0 2px var(--page);
+}
+.avatars {
+  display: inline-flex;
+  padding-top: 1px;
+}
+.avatars .avatar + .avatar {
+  margin-left: -6px;
+}
+.inbox-row[data-selected] .avatar,
+.inbox-row:hover .avatar {
+  box-shadow: 0 0 0 2px var(--sunken);
+}
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  color: var(--text);
+  vertical-align: middle;
+}
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+/* The detail pane keeps to a reading measure, with values beside their names instead of
+   across the width of the window from them. */
+.inbox-detail > * {
+  max-width: 760px;
+}
+.detail-head {
+  gap: 12px;
+}
+.detail-head h2 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.detail-head h2 .dim {
+  font-weight: 400;
+}
+.detail-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.detail-sub .pill {
+  line-height: 24px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+.open-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color var(--fast) var(--ease);
+}
+.open-link:hover {
+  background: var(--sunken);
+}
+.facts {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: minmax(90px, 140px) minmax(0, 1fr);
+  justify-content: start;
+  gap: 16px;
+  padding: 10px 14px;
+}
+.facts > div:last-child {
+  border-bottom: 0;
+}
+.facts dt {
+  font-size: 13px;
+}
+.facts dd {
+  text-align: left;
+}
+
+/* The board's cards carry the same marks as the list rows. */
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 8px;
+  padding: 12px;
+  border-radius: 8px;
+}
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.card .row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+.card .avatar {
+  box-shadow: none;
+}
+.state-merge {
+  color: var(--good);
+}
+.state-stalled {
+  color: var(--bad);
+}
+.state-review {
+  color: var(--info);
+}
+.state-no-review,
+.state-feed {
+  color: var(--text-dim);
+}
+a.chip-link {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+  text-decoration: none;
+  background: var(--sunken);
+  border-color: var(--rule-strong);
+  transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+a.chip-link:hover {
+  color: var(--text);
+  border-color: var(--text-dim);
+}
+.column-head {
+  padding-bottom: 6px;
+  font-size: 14px;
+}
+/* Columns are narrow, so only the title shares its line with the mark and the avatar. */
+.card {
+  gap: 8px;
+}
+.card .row-main {
+  display: contents;
+}
+.card .chips,
+.card .row-meta {
+  grid-column: 1 / -1;
+}
+.card .row-meta {
+  justify-content: space-between;
+}
+.card > .avatar {
+  grid-area: 1 / 3;
+}
+/* In a narrow pane the value drops under its name instead of breaking letter by letter. */
+.facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 2px 16px;
+}
+.facts dt {
+  flex: 0 0 124px;
+}
+.facts dd {
+  flex: 1 1 120px;
+}

@@ -133,7 +133,7 @@ export function IssueList({ issues, me, limit }: { issues: Issue[]; me: string; 
         const meta = [issue.kind.replace('Type/', ''), issue.theme.replace('Theme/', ''), who].filter(Boolean)
         return (
           <li key={issue.number} className="row">
-            <a className="mono row-id" href={issue.url}>#{issue.number}</a>
+            <a className="mono row-id" href={issue.url} target="_blank" rel="noreferrer">#{issue.number}</a>
             <div className="row-body">
               <span>{issue.title}</span>
               <span className="dim small">{meta.join(' · ')}</span>

@@ -34,6 +34,11 @@ def _gh(args, timeout=60):
     return json.loads(proc.stdout or "[]")
 
 
+def _labels(row) -> list:
+    """Name and colour, so the page can draw a label the way GitHub does."""
+    return [{"name": l["name"], "color": l.get("color") or ""} for l in row.get("labels") or []]
+
+
 def _age_days(iso: str) -> int:
     when = datetime.fromisoformat(iso.replace("Z", "+00:00"))
     return (datetime.now(timezone.utc) - when).days
@@ -58,7 +63,7 @@ def pull_requests(repos, stale_after=14) -> list:
                 "author": (pr.get("author") or {}).get("login", "unknown"),
                 "draft": pr.get("isDraft", False),
                 "review": pr.get("reviewDecision") or "",
-                "labels": [l["name"] for l in pr.get("labels") or []],
+                "labels": _labels(pr),
                 "opened_days": _age_days(pr["createdAt"]),
                 "idle_days": _age_days(pr["updatedAt"]),
                 "additions": pr.get("additions", 0),
@@ -87,7 +92,7 @@ def issues(repo, labels, stale_after=60) -> list:
             "number": issue["number"],
             "title": issue["title"],
             "url": issue["url"],
-            "labels": names,
+            "labels": _labels(issue),
             "kind": next((n for n in names if n.startswith("Type/")), ""),
             "theme": next((n for n in names if n.startswith("Theme/")), ""),
             "priority": next((n for n in names if n.startswith("Priority/")), ""),

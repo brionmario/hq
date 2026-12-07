@@ -55,6 +55,17 @@ export interface Sdk {
   units?: string[]
 }
 
+export interface Label {
+  name: string
+  /** Six hex digits without the hash, as GitHub stores it. Empty when unknown. */
+  color: string
+}
+
+/** Data written before labels carried a colour has bare names. */
+export function labelsOf(raw: (Label | string)[] | undefined): Label[] {
+  return (raw ?? []).map((l) => (typeof l === 'string' ? { name: l, color: '' } : l))
+}
+
 export interface PullRequest {
   repo: string
   number: number
@@ -63,6 +74,7 @@ export interface PullRequest {
   author: string
   draft: boolean
   review: string
+  labels?: (Label | string)[]
   opened_days: number
   idle_days: number
   additions: number
@@ -77,6 +89,8 @@ export interface Issue {
   url: string
   kind: string
   theme: string
+  labels?: (Label | string)[]
+  milestone?: string
   assignees: string[]
   author?: string
   comments: number
@@ -179,6 +193,10 @@ export function scored(parity: Parity): Capability[] {
 export function days(n: number): string {
   if (n <= 0) return 'today'
   return `${n} d`
+}
+
+export function ago(n: number): string {
+  return n <= 0 ? 'today' : `${n} d ago`
 }
 
 export function shortDate(iso: string): string {

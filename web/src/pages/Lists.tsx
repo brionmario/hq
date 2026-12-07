@@ -1,6 +1,19 @@
 import { Empty, Unavailable } from '../components/common'
-import { DetailHead, Facts, Inbox, type InboxItem, type Queue } from '../components/Inbox'
-import { days, plural, type Data, type FeedEntry, type FeedItem, type Issue, type PullRequest } from '../lib/data'
+import { CircleDot, GitPullRequest, GitPullRequestDraft, MessageSquare, Milestone } from 'lucide-react'
+import { DetailHead, Facts, Inbox, Person, Pill, type InboxItem, type Queue } from '../components/Inbox'
+import { ago, days, labelsOf, plural, type Data, type FeedEntry, type FeedItem, type Issue, type Label, type PullRequest } from '../lib/data'
+
+/** Activity, in the warning colour once the item has gone stale. */
+function Updated({ idle, stale }: { idle: number; stale: boolean }) {
+  return <span className={stale ? 'is-urgent' : undefined}>{stale ? `idle ${days(idle)}` : `updated ${ago(idle)}`}</span>
+}
+
+/** Labels every item in the list carries say nothing about any one of them. */
+function distinguishing<T>(all: T[], labels: (item: T) => Label[]): (item: T) => Label[] {
+  const counts = new Map<string, number>()
+  for (const item of all) for (const l of labels(item)) counts.set(l.name, (counts.get(l.name) ?? 0) + 1)
+  return (item) => (all.length > 1 ? labels(item).filter((l) => counts.get(l.name) !== all.length) : labels(item))
+}
 
 const REVIEW: Record<string, string> = {
   APPROVED: 'Approved',
@@ -20,15 +33,28 @@ export function Pulls({ data }: { data: Data }) {
   const prs = parity.pullRequests
   if (prs === null) return (<div className="panel"><Unavailable what="Open pull requests" /></div>)
 
+  const state = (pr: PullRequest) => (pr.draft ? 'Draft' : (REVIEW[pr.review] ?? 'Open'))
+  const tone = (pr: PullRequest) => (pr.draft ? 'quiet' : pr.review === 'APPROVED' ? 'good' : pr.review === 'CHANGES_REQUESTED' ? 'bad' : 'quiet') as 'quiet' | 'good' | 'bad' | 'open'
+  const size = (pr: PullRequest) => <span className="mono"><span className="is-good">+{pr.additions}</span> <span className="is-urgent">−{pr.deletions}</span></span>
+  const labels = distinguishing(prs, (pr) => labelsOf(pr.labels))
   const items: PullItem[] = prs.map((pr) => ({
     id: pr.url,
     pr,
-    kicker: pr.draft ? 'Draft' : (REVIEW[pr.review] ?? 'Open'),
+    kicker: state(pr),
     tone: pr.review === 'APPROVED' ? 'good' : pr.review === 'CHANGES_REQUESTED' ? 'bad' : undefined,
+    icon: pr.draft ? <GitPullRequestDraft size={16} className="state-quiet" aria-label="Draft pull request" /> : <GitPullRequest size={16} className="state-open" aria-label="Open pull request" />,
     title: pr.title,
-    meta: `${pr.repo}#${pr.number} · ${pr.author === me ? 'yours' : pr.author}`,
-    age: `idle ${days(pr.idle_days)}`,
-    urgent: pr.stale,
+    labels: labels(pr),
+    people: [pr.author],
+    meta: (
+      <>
+        <Pill tone={tone(pr)}>{state(pr)}</Pill>
+        <span className="mono">{pr.repo}#{pr.number}</span>
+        <span>{pr.author === me ? 'you' : pr.author}</span>
+        {size(pr)}
+        <Updated idle={pr.idle_days} stale={pr.stale} />
+      </>
+    ),
   }))
   const repos = [...new Set(prs.map((p) => p.repo))].sort()
   const groups: { name: string; queues: Queue<PullItem>[] }[] = [
@@ -50,17 +76,23 @@ export function Pulls({ data }: { data: Data }) {
       aside={plural(items.length, "pull request")}
       items={items}
       groups={groups}
-      detail={({ pr, kicker, tone }) => {
+      detail={({ pr }) => {
         const siblings = prs.filter((other) => sameChange(pr, other))
         return (
           <>
-            <DetailHead kicker={kicker} tone={tone} title={pr.title} sub={<><a className="mono" href={pr.url}>{pr.repo}#{pr.number}</a> · {pr.author === me ? 'yours' : pr.author}</>} />
+            <DetailHead
+              title={pr.title}
+              number={pr.number}
+              url={pr.url}
+              labels={labelsOf(pr.labels)}
+              sub={<><Pill tone={tone(pr)}>{state(pr)}</Pill><span><Person login={pr.author} name={pr.author === me ? 'you' : pr.author} /> opened this {ago(pr.opened_days)} in <span className="mono">{pr.repo}</span></span></>}
+            />
             <Facts
               rows={[
                 ['Review', REVIEW[pr.review] ?? 'None requested'],
-                ['Opened', `${days(pr.opened_days)} ago`],
-                ['Last activity', pr.idle_days <= 0 ? 'today' : `${days(pr.idle_days)} ago`],
-                ['Size', <span className="mono"><span className="is-good">+{pr.additions}</span> <span className="is-urgent">−{pr.deletions}</span></span>],
+                ['Size', size(pr)],
+                ['Opened', ago(pr.opened_days)],
+                ['Last activity', ago(pr.idle_days)],
               ]}
             />
             {pr.stale && <p className="note is-urgent">No activity for {pr.idle_days} days, and it is not a draft.</p>}
@@ -70,7 +102,7 @@ export function Pulls({ data }: { data: Data }) {
                 <ul className="rows">
                   {siblings.map((s) => (
                     <li key={s.url} className="row">
-                      <a className="mono row-id" href={s.url}>{s.repo}#{s.number}</a>
+                      <a className="mono row-id" href={s.url} target="_blank" rel="noreferrer">{s.repo}#{s.number}</a>
                       <span className={`row-body small${s.review === 'APPROVED' ? ' is-good' : ' muted'}`}>{REVIEW[s.review] ?? 'Open'}</span>
                       <span className="mono small dim row-age">idle {days(s.idle_days)}</span>
                     </li>
@@ -92,17 +124,27 @@ export function Issues({ title, issues, me, what }: { title: string; issues: Iss
   if (issues === null) return (<div className="panel"><Unavailable what={what} /></div>)
 
   const kind = (issue: Issue) => issue.kind.replace('Type/', '') || 'No type label'
-  const who = (issue: Issue) => (issue.assignees.length ? issue.assignees.map((a) => (a === me ? 'you' : a)).join(', ') : 'unassigned')
+  const labels = distinguishing(issues, (issue) => labelsOf(issue.labels))
   const items: IssueItem[] = [...issues]
     .sort((a, b) => a.idle_days - b.idle_days)
     .map((issue) => ({
       id: issue.url,
       issue,
       kicker: kind(issue),
+      icon: <CircleDot size={16} className="state-open" aria-label="Open issue" />,
       title: issue.title,
-      meta: `#${issue.number} · ${who(issue)}`,
-      age: `idle ${days(issue.idle_days)}`,
-      urgent: issue.stale,
+      labels: labels(issue),
+      people: issue.assignees,
+      meta: (
+        <>
+          <span className="mono">#{issue.number}</span>
+          {issue.author && <span>{issue.author === me ? 'you' : issue.author} opened {ago(issue.opened_days)}</span>}
+          <Updated idle={issue.idle_days} stale={issue.stale} />
+          {issue.milestone && <span className="with-icon"><Milestone size={12} aria-label="Milestone" />{issue.milestone}</span>}
+          {issue.comments > 0 && <span className="with-icon"><MessageSquare size={12} aria-label="Comments" />{issue.comments}</span>}
+          {issue.assignees.length === 0 && <span>unassigned</span>}
+        </>
+      ),
     }))
   const kinds = [...new Set(issues.map(kind))].sort()
   const groups: { name: string; queues: Queue<IssueItem>[] }[] = [
@@ -126,13 +168,20 @@ export function Issues({ title, issues, me, what }: { title: string; issues: Iss
       groups={groups}
       detail={({ issue }) => (
         <>
-          <DetailHead kicker={kind(issue)} title={issue.title} sub={<><a className="mono" href={issue.url}>{issue.repo}#{issue.number}</a>{issue.author && <> · opened by {issue.author === me ? 'you' : issue.author}</>}</>} />
+          <DetailHead
+            title={issue.title}
+            number={issue.number}
+            url={issue.url}
+            labels={labelsOf(issue.labels)}
+            sub={<><Pill tone="open">Open</Pill><span>{issue.author ? <><Person login={issue.author} name={issue.author === me ? 'you' : issue.author} /> opened this {ago(issue.opened_days)}</> : <>opened {ago(issue.opened_days)}</>} in <span className="mono">{issue.repo}</span></span></>}
+          />
           <Facts
             rows={[
-              ['Assigned to', who(issue)],
-              ['Theme', issue.theme.replace('Theme/', '') || 'None'],
-              ['Opened', `${days(issue.opened_days)} ago`],
-              ['Last activity', issue.idle_days <= 0 ? 'today' : `${days(issue.idle_days)} ago`],
+              ['Assignees', issue.assignees.length ? <span className="people">{issue.assignees.map((a) => <Person key={a} login={a} name={a === me ? 'you' : a} />)}</span> : <span className="dim">No one</span>],
+              ['Type', kind(issue)],
+              ['Theme', issue.theme.replace('Theme/', '') || <span className="dim">None</span>],
+              ['Milestone', issue.milestone || <span className="dim">None</span>],
+              ['Last activity', ago(issue.idle_days)],
               ['Comments', String(issue.comments)],
             ]}
           />
@@ -219,7 +268,7 @@ export function Feed({ title, entries, path, writer }: { title: string; entries:
           <DetailHead kicker={kicker} tone={tone} title={item.title} sub={longDate(entry.date)} />
           {item.detail && <p className="note">{item.detail}</p>}
           {item.needsAction && <p className="note is-urgent">Marked as needing you.</p>}
-          {item.url && <p><a href={item.url}>Open the link</a></p>}
+          {item.url && <p><a href={item.url} target="_blank" rel="noreferrer">Open the link</a></p>}
           {entry.summary && (
             <div className="detail-block">
               <h3>That day</h3>

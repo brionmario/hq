@@ -6,6 +6,8 @@ export interface Need {
   kind: NeedKind
   label: string
   title: string
+  /** GitHub login of whoever opened it, when it came from a pull request. */
+  author?: string
   links: { text: string; url: string }[]
   note: string
   age: string
@@ -53,6 +55,7 @@ export function needs({ parity, feeds }: Data): Need[] {
       kind: 'merge',
       label: 'Merge',
       title: group[0].title,
+      author: group[0].author,
       links: group.map(link),
       note: `${mine ? 'yours' : group[0].author} · approved${group.length > 1 ? ` in all ${group.length}` : ''}`,
       age: `idle ${span(group.map((pr) => pr.idle_days))}`,
@@ -66,6 +69,7 @@ export function needs({ parity, feeds }: Data): Need[] {
       kind: 'stalled',
       label: 'Stalled',
       title: group[0].title,
+      author: group[0].author,
       links: group.map(link),
       note: `${group[0].author} · no review yet`,
       age: `open ${span(group.map((pr) => pr.opened_days))}`,
@@ -82,6 +86,7 @@ export function needs({ parity, feeds }: Data): Need[] {
         unreviewed.length === 1
           ? unreviewed[0].title
           : `${unreviewed.length} of your pull requests have gone quiet without a review`,
+      author: me,
       links: unreviewed.map(link),
       note: 'yours · waiting on a reviewer',
       age: `idle ${span(unreviewed.map((pr) => pr.idle_days))}`,
@@ -95,6 +100,7 @@ export function needs({ parity, feeds }: Data): Need[] {
       kind: 'review',
       label: 'Review',
       title: group[0].title,
+      author: group[0].author,
       links: group.map(link),
       note: `${group[0].author} · new`,
       age: `open ${span(group.map((pr) => pr.opened_days))}`,

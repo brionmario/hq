@@ -1,5 +1,7 @@
+import { CircleAlert, GitPullRequest } from 'lucide-react'
 import { BarList, TrendChart } from '../components/charts'
 import { Unavailable } from '../components/common'
+import { Avatar } from '../components/Inbox'
 import { plural, scored, share, shortDate, weekday, type Counts, type Data } from '../lib/data'
 import { needs, type Need, type NeedKind } from '../lib/needs'
 import { href, ROUTES } from '../lib/router'
@@ -17,18 +19,24 @@ const COLUMNS: { kind: NeedKind; name: string }[] = [
 function Card({ need }: { need: Need }) {
   return (
     <li className="card">
-      <span className="card-title">{need.title}</span>
-      {need.links.length > 0 && (
-        <span className="card-links mono">
-          {need.links.map((link, n) => (
-            <span key={link.url}>{n > 0 && ' · '}<a href={link.url}>{link.text}</a></span>
-          ))}
-        </span>
-      )}
-      <span className="card-foot">
-        <span className="dim">{need.note}</span>
-        <span className={`mono${need.urgent ? ' is-urgent' : ' muted'}`}>{need.age}</span>
+      <span className={`row-icon state-${need.kind}`}>
+        {need.kind === 'feed' ? <CircleAlert size={16} aria-hidden="true" /> : <GitPullRequest size={16} aria-hidden="true" />}
       </span>
+      <span className="row-main">
+        <span className="card-title">{need.title}</span>
+        {need.links.length > 0 && (
+          <span className="chips">
+            {need.links.map((link) => (
+              <a key={link.url} className="chip chip-link mono" href={link.url} target="_blank" rel="noreferrer">{link.text}</a>
+            ))}
+          </span>
+        )}
+        <span className="row-meta small">
+          <span className="dim">{need.note}</span>
+          <span className={need.urgent ? 'is-urgent' : 'dim'}>{need.age}</span>
+        </span>
+      </span>
+      {need.author && <Avatar login={need.author} />}
     </li>
   )
 }

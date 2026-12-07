@@ -1,5 +1,7 @@
 import { Listbox, ListboxGroup, ListboxGroupLabel, ListboxItem } from '@ui-sdk/react/listbox'
-import { useState, type ReactNode } from 'react'
+import { ArrowUpRight } from 'lucide-react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
+import type { Label } from '../lib/data'
 import { Empty } from './common'
 import { SidebarContent } from './Shell'
 
@@ -9,9 +11,48 @@ export interface InboxItem {
   kicker?: string
   tone?: 'good' | 'bad' | 'info'
   title: string
-  meta: string
+  meta: ReactNode
   age?: string
   urgent?: boolean
+  /** A state mark in the left gutter. Rows that have one drop the kicker line. */
+  icon?: ReactNode
+  labels?: Label[]
+  /** GitHub logins drawn as avatars at the right edge. */
+  people?: string[]
+}
+
+/** A label drawn in its own GitHub colour, tinted so it reads on either theme. */
+export function Labels({ labels }: { labels: Label[] }) {
+  if (!labels.length) return null
+  return (
+    <span className="chips">
+      {labels.map((l) => (
+        <span key={l.name} className="chip" style={l.color ? ({ '--c': `#${l.color}` } as CSSProperties) : undefined}>{l.name}</span>
+      ))}
+    </span>
+  )
+}
+
+export function Pill({ tone, children }: { tone?: InboxItem['tone'] | 'open' | 'quiet'; children: ReactNode }) {
+  return <span className={`pill${tone ? ` pill-${tone}` : ''}`}>{children}</span>
+}
+
+export function Avatar({ login, size = 20 }: { login: string; size?: number }) {
+  return <img className="avatar" src={`https://github.com/${login}.png?size=${size * 2}`} alt="" title={login} width={size} height={size} loading="lazy" referrerPolicy="no-referrer" />
+}
+
+export function Avatars({ logins, size }: { logins: string[]; size?: number }) {
+  if (!logins.length) return null
+  return (
+    <span className="avatars">
+      {logins.slice(0, 3).map((login) => <Avatar key={login} login={login} size={size} />)}
+      <span className="sr-only">{logins.join(', ')}</span>
+    </span>
+  )
+}
+
+export function Person({ login, name }: { login: string; name?: string }) {
+  return <span className="person"><Avatar login={login} />{name ?? login}</span>
 }
 
 export interface Queue<T> {
@@ -76,12 +117,19 @@ export function Inbox<T extends InboxItem>({ title, aside, items, groups, detail
         <Listbox aria-label={title} value={selected?.id ?? null} onValueChange={(next) => next && setSelectedId(next as string)}>
           {shown.map((item) => (
             <ListboxItem key={item.id} value={item.id} label={item.title} className="inbox-row">
-              <span className="inbox-row-top">
-                <span className={`kicker${item.tone ? ` tone-${item.tone}` : ''}`}>{item.kicker}</span>
-                {item.age && <span className={`mono small${item.urgent ? ' is-urgent' : ' dim'}`}>{item.age}</span>}
+              {item.icon && <span className={`row-icon${item.tone ? ` tone-${item.tone}` : ''}`}>{item.icon}</span>}
+              <span className="row-main">
+                {!item.icon && (
+                  <span className="inbox-row-top">
+                    <span className={`kicker${item.tone ? ` tone-${item.tone}` : ''}`}>{item.kicker}</span>
+                    {item.age && <span className={`mono small${item.urgent ? ' is-urgent' : ' dim'}`}>{item.age}</span>}
+                  </span>
+                )}
+                <span className="inbox-row-title">{item.title}</span>
+                {item.labels && <Labels labels={item.labels} />}
+                {item.meta && <span className="row-meta dim small">{item.meta}</span>}
               </span>
-              <span className="inbox-row-title">{item.title}</span>
-              <span className="dim small">{item.meta}</span>
+              {item.people && <Avatars logins={item.people} />}
             </ListboxItem>
           ))}
         </Listbox>
@@ -96,12 +144,14 @@ export function Inbox<T extends InboxItem>({ title, aside, items, groups, detail
 }
 
 /** The heading block every detail pane opens with. */
-export function DetailHead({ kicker, tone, title, sub }: { kicker?: string; tone?: InboxItem['tone']; title: string; sub?: ReactNode }) {
+export function DetailHead({ kicker, tone, title, number, sub, labels, url }: { kicker?: string; tone?: InboxItem['tone']; title: string; number?: number; sub?: ReactNode; labels?: Label[]; url?: string }) {
   return (
     <div className="detail-head">
       {kicker && <span className={`kicker${tone ? ` tone-${tone}` : ''}`}>{kicker}</span>}
-      <h2>{title}</h2>
-      {sub && <span className="dim small">{sub}</span>}
+      <h2>{title}{number !== undefined && <span className="dim"> #{number}</span>}</h2>
+      {sub && <div className="detail-sub muted">{sub}</div>}
+      {labels && <Labels labels={labels} />}
+      {url && <a className="open-link" href={url} target="_blank" rel="noreferrer">Open on GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>}
     </div>
   )
 }
