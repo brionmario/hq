@@ -31,6 +31,23 @@ function people(issue: Issue): { login: string; role: string }[] {
   return [...out].map(([login, role]) => ({ login, role }))
 }
 
+type Tone = 'good' | 'bad' | 'info' | 'warn' | 'quiet'
+
+// One colour per status everywhere on the page, so a lane can be read by colour alone:
+// green has a pull request, blue is assigned, amber is only asking, red is out of order.
+const STATUS: Record<string, { label: string; tone: Tone }> = {
+  pull: { label: 'Pull request', tone: 'good' },
+  draft: { label: 'Draft pull request', tone: 'quiet' },
+  assigned: { label: 'Assigned', tone: 'info' },
+  asked: { label: 'Asked', tone: 'warn' },
+  unassigned: { label: 'Not assigned', tone: 'bad' },
+  over: { label: 'Over the limit', tone: 'bad' },
+}
+
+function Status({ kind, children }: { kind: keyof typeof STATUS; children?: React.ReactNode }) {
+  return <Pill tone={STATUS[kind].tone}>{children ?? STATUS[kind].label}</Pill>
+}
+
 function Story({ issue, me }: { issue: Issue; me: string }) {
   const who = people(issue)
   const flagged = new Set((issue.bulk ?? []).map((b) => b.login))
@@ -55,7 +72,10 @@ function Story({ issue, me }: { issue: Issue; me: string }) {
           {who.map(({ login, role }) => (
             <span key={login} className="row-meta small">
               <Person login={login} name={login === me ? 'you' : login} />
-              <span className={flagged.has(login) ? 'is-urgent' : 'dim'}>{flagged.has(login) ? `${role} · over the limit` : role}</span>
+              <span className="statuses">
+                <Status kind={role === 'pull request' ? 'pull' : role === 'draft pull request' ? 'draft' : role === 'assigned' ? 'assigned' : 'asked'} />
+                {flagged.has(login) && <Status kind="over" />}
+              </span>
             </span>
           ))}
         </span>
@@ -71,7 +91,7 @@ function Claim({ issue, login }: { issue: Issue; login: string }) {
   const others = issue.assignees.filter((a) => a !== login)
   return (
     <li className="card">
-      <span className={`row-icon ${pull ? 'state-merge' : holds ? 'state-stalled' : 'state-review'}`}>
+      <span className={`row-icon ${pull ? 'state-merge' : holds ? 'state-review' : 'state-asked'}`}>
         {pull ? <GitPullRequest size={16} aria-hidden="true" /> : holds ? <CircleDot size={16} aria-hidden="true" /> : <MessageSquare size={16} aria-hidden="true" />}
       </span>
       <span className="row-main">
@@ -80,10 +100,13 @@ function Claim({ issue, login }: { issue: Issue; login: string }) {
           <a className="chip chip-link mono" href={issue.url} target="_blank" rel="noreferrer">{issue.repo}#{issue.number}</a>
           {pull && <a className="chip chip-link mono" href={pull.url} target="_blank" rel="noreferrer">PR #{pull.number}</a>}
         </span>
-        <span className="row-meta small">
-          <span className="dim">{[pull && (pull.draft ? 'draft pull request' : 'pull request open'), holds ? 'assigned' : others.length ? `held by ${others.join(', ')}` : pull ? 'not assigned' : 'asked · nobody assigned'].filter(Boolean).join(' · ')}</span>
-          <span className={issue.stale ? 'is-urgent' : 'dim'}>idle {days(issue.idle_days)}</span>
+        <span className="statuses">
+          {pull && <Status kind={pull.draft ? 'draft' : 'pull'} />}
+          {holds ? <Status kind="assigned" /> : pull ? <Status kind="unassigned" /> : <Status kind="asked" />}
+          {!holds && others.length > 0 && <Pill tone="quiet">Held by {others.join(', ')}</Pill>}
+          {issue.stale && <Pill tone="bad">Idle {days(issue.idle_days)}</Pill>}
         </span>
+        {!issue.stale && <span className="row-meta small"><span className="dim">updated {issue.idle_days <= 0 ? 'today' : `${issue.idle_days} d ago`}</span></span>}
       </span>
     </li>
   )
@@ -131,13 +154,11 @@ function Lanes({ issues, me }: { issues: Issue[]; me: string }) {
                   <span><Person login={login} name={login === me ? 'you' : login} /></span>
                   <span className={`mono ${entry.over ? 'is-urgent' : 'muted'}`}>{entry.issues.length}</span>
                 </div>
-                <p className={`column-empty small ${entry.over ? 'is-urgent' : 'dim'}`}>
-                  {[
-                    entry.pulls && plural(entry.pulls, 'pull request'),
-                    entry.assigned && `${entry.assigned} assigned`,
-                    entry.asked && `asked for ${entry.asked}${entry.pulls || entry.assigned ? ' more' : ''}`,
-                  ].filter(Boolean).join(' · ')}
-                  {entry.over && ' · over the limit'}
+                <p className="column-empty statuses">
+                  {entry.over && <Status kind="over" />}
+                  {entry.pulls > 0 && <Status kind="pull">{plural(entry.pulls, 'pull request')}</Status>}
+                  {entry.assigned > 0 && <Status kind="assigned">{entry.assigned} assigned</Status>}
+                  {entry.asked > 0 && <Status kind="asked">{entry.asked} asked</Status>}
                 </p>
                 <ul>
                   {[...entry.issues]

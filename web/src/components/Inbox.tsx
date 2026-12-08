@@ -33,7 +33,7 @@ export function Labels({ labels }: { labels: Label[] }) {
   )
 }
 
-export function Pill({ tone, children }: { tone?: InboxItem['tone'] | 'open' | 'quiet'; children: ReactNode }) {
+export function Pill({ tone, children }: { tone?: InboxItem['tone'] | 'open' | 'quiet' | 'warn'; children: ReactNode }) {
   return <span className={`pill${tone ? ` pill-${tone}` : ''}`}>{children}</span>
 }
 
