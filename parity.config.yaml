@@ -86,7 +86,24 @@ github:
   # An issue is "waiting on maintainers" when its last comment is from someone outside the
   # project. GitHub says who is inside, but only for memberships the token can see; name
   # anyone it gets wrong here.
-  maintainers: []
+  # The workflow's token sits outside the organisation and saw lashinijay and sahandilshan
+  # as outsiders, so the members who comment on these issues are listed. Add a maintainer
+  # here when one shows up under "waiting on maintainers".
+  maintainers:
+    - KaveeshaPiumini
+    - Malith-19
+    - NipuniBhagya
+    - PasinduYeshan
+    - ThaminduDilshan
+    - Thumimku
+    - ThumulaPerera
+    - ayshsandu
+    - hwupathum
+    - lashinijay
+    - pavinduLakshan
+    - sagara-gunathunga
+    - sahandilshan
+    - thiva-k
   pull_requests:
     repos:
       - thunder-id/javascript-sdks
