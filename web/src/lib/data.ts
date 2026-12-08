@@ -104,8 +104,9 @@ export interface Issue {
   waiting_days?: number
   /** Outside contributors who asked for the issue and do not hold it. */
   interested?: string[]
-  /** People on this issue who hold or have asked for more issues than one person may. */
-  bulk?: { login: string; assigned: number; asked: number }[]
+  /** People on this issue who are on more issues than one person may be: assigned, with an
+   *  open pull request, or asked for. `total` counts each issue once. */
+  bulk?: { login: string; assigned: number; pulls?: number; asked: number; total?: number }[]
   /** Open pull requests that would close the issue. Absent when they were not read. */
   pulls?: { number: number; url: string; author: string; draft: boolean }[]
 }

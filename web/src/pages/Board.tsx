@@ -1,3 +1,4 @@
+import { CircleDot, GitPullRequest, MessageSquare } from 'lucide-react'
 import { useState } from 'react'
 import { Empty, Unavailable } from '../components/common'
 import { Avatar, Person, Pill } from '../components/Inbox'
@@ -63,6 +64,95 @@ function Story({ issue, me }: { issue: Issue; me: string }) {
   )
 }
 
+/** One issue in a flagged person's column, drawn like a card on the Today board. */
+function Claim({ issue, login }: { issue: Issue; login: string }) {
+  const pull = issue.pulls?.find((pr) => pr.author === login)
+  const holds = issue.assignees.includes(login)
+  const others = issue.assignees.filter((a) => a !== login)
+  return (
+    <li className="card">
+      <span className={`row-icon ${pull ? 'state-merge' : holds ? 'state-stalled' : 'state-review'}`}>
+        {pull ? <GitPullRequest size={16} aria-hidden="true" /> : holds ? <CircleDot size={16} aria-hidden="true" /> : <MessageSquare size={16} aria-hidden="true" />}
+      </span>
+      <span className="row-main">
+        <span className="card-title">{issue.title}</span>
+        <span className="chips">
+          <a className="chip chip-link mono" href={issue.url} target="_blank" rel="noreferrer">{issue.repo}#{issue.number}</a>
+          {pull && <a className="chip chip-link mono" href={pull.url} target="_blank" rel="noreferrer">PR #{pull.number}</a>}
+        </span>
+        <span className="row-meta small">
+          <span className="dim">{[pull && (pull.draft ? 'draft pull request' : 'pull request open'), holds ? 'assigned' : others.length ? `held by ${others.join(', ')}` : pull ? 'not assigned' : 'asked · nobody assigned'].filter(Boolean).join(' · ')}</span>
+          <span className={issue.stale ? 'is-urgent' : 'dim'}>idle {days(issue.idle_days)}</span>
+        </span>
+      </span>
+    </li>
+  )
+}
+
+/** A lane per pull request owner, and per anyone on more issues than one person may be. */
+function Lanes({ issues, me }: { issues: Issue[]; me: string }) {
+  const lanes = new Map<string, { issues: Issue[]; assigned: number; pulls: number; asked: number; over: boolean }>()
+  const lane = (login: string) => {
+    if (!lanes.has(login)) lanes.set(login, { issues: [], assigned: 0, pulls: 0, asked: 0, over: false })
+    return lanes.get(login)!
+  }
+  const owners = new Set(issues.flatMap((issue) => (issue.pulls ?? []).map((pr) => pr.author)))
+  const flagged = new Set(issues.flatMap((issue) => (issue.bulk ?? []).map((b) => b.login)))
+  for (const issue of issues) {
+    const asked = (issue.interested ?? []).filter((login) => !issue.assignees.includes(login))
+    const on = new Set([...issue.assignees, ...(issue.pulls ?? []).map((pr) => pr.author), ...asked])
+    for (const login of on) {
+      if (!owners.has(login) && !flagged.has(login)) continue
+      const entry = lane(login)
+      const pull = issue.pulls?.some((pr) => pr.author === login)
+      entry.issues.push(issue)
+      entry.over = flagged.has(login)
+      if (issue.assignees.includes(login)) entry.assigned += 1
+      if (pull) entry.pulls += 1
+      if (!pull && !issue.assignees.includes(login)) entry.asked += 1
+    }
+  }
+  // Over the limit first, then whoever is on the most.
+  const columns = [...lanes].sort((a, b) => Number(b[1].over) - Number(a[1].over) || b[1].issues.length - a[1].issues.length || a[0].localeCompare(b[0]))
+  const rank = (issue: Issue, login: string) => (issue.pulls?.some((pr) => pr.author === login) ? 0 : issue.assignees.includes(login) ? 1 : 2)
+  const over = columns.filter(([, entry]) => entry.over).length
+  return (
+    <section className="panel" aria-labelledby="h-lanes">
+      <div className="panel-head">
+        <h2 id="h-lanes">A lane per pull request owner</h2>
+        <span className="dim small">{over ? `${plural(over, 'person', 'people')} over the limit of two, shown first` : 'nobody is over the limit of two'} · an issue counts if it is assigned, has their pull request, or they asked for it</span>
+      </div>
+      <div className="panel-body">
+        {columns.length === 0 ? <p className="dim small">No open pull request closes a good first issue, and nobody is over the limit.</p> : (
+          <div className="board-columns" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(270px, 1fr))` }}>
+            {columns.map(([login, entry]) => (
+              <div key={login} className="column">
+                <div className="column-head">
+                  <span><Person login={login} name={login === me ? 'you' : login} /></span>
+                  <span className={`mono ${entry.over ? 'is-urgent' : 'muted'}`}>{entry.issues.length}</span>
+                </div>
+                <p className={`column-empty small ${entry.over ? 'is-urgent' : 'dim'}`}>
+                  {[
+                    entry.pulls && plural(entry.pulls, 'pull request'),
+                    entry.assigned && `${entry.assigned} assigned`,
+                    entry.asked && `asked for ${entry.asked}${entry.pulls || entry.assigned ? ' more' : ''}`,
+                  ].filter(Boolean).join(' · ')}
+                  {entry.over && ' · over the limit'}
+                </p>
+                <ul>
+                  {[...entry.issues]
+                    .sort((a, b) => rank(a, login) - rank(b, login) || b.idle_days - a.idle_days)
+                    .map((issue) => <Claim key={issue.url} issue={issue} login={login} />)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
 export function Board({ issues, me }: { issues: Issue[] | null | undefined; me: string }) {
   const [only, setOnly] = useState<string>()
   if (issues === undefined) return <div className="panel"><Empty>Good first issues are not in the data yet. They appear after the next scheduled run.</Empty></div>
@@ -86,6 +176,8 @@ export function Board({ issues, me }: { issues: Issue[] | null | undefined; me: 
 
   return (
     <>
+      <Lanes issues={issues} me={me} />
+
       <section className="panel" aria-labelledby="h-crew">
         <div className="panel-head">
           <h2 id="h-crew">Contributors</h2>
@@ -105,7 +197,7 @@ export function Board({ issues, me }: { issues: Issue[] | null | undefined; me: 
 
       <section className="panel" aria-labelledby="h-stages">
         <div className="panel-head">
-          <h2 id="h-stages">{selected ? `${selected === me ? 'Your' : `${selected}'s`} issues` : 'Who is on what'}</h2>
+          <h2 id="h-stages">{selected ? `${selected === me ? 'Your' : `${selected}'s`} issues` : 'Every issue by stage'}</h2>
           <span className="dim small">left to right is the path an issue takes · longest idle first</span>
         </div>
         <div className="panel-body">

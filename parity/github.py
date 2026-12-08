@@ -152,25 +152,39 @@ def _interested(issue, me, maintainers=()) -> list:
 
 
 def flag_bulk(rows, limit=2) -> None:
-    """Mark the people holding or asking for more issues than one person may have.
+    """Mark the people on more issues than one person may have.
 
     Good first issues are for spreading the work across newcomers, so one person is meant
-    to hold at most `limit`. Holding more is over the limit; holding and asking for more
-    than that together is someone trying to collect them. Both are named on every issue
-    they touch, with the counts, so the reply can be specific.
+    to be on at most `limit`. Being on one is being assigned, having an open pull request
+    against it, or having asked for it: a pull request opened without an assignment takes
+    the issue just as surely, and asking for five is collecting them whether or not anyone
+    said yes. Each issue counts once per person however many of those are true.
+
+    Everyone over is named on every issue they touch, with the counts, so the reply can be
+    specific.
     """
-    assigned, asked = {}, {}
+    held, pulled, asked = {}, {}, {}
     for row in rows:
         for login in row["assignees"]:
-            assigned[login] = assigned.get(login, 0) + 1
+            held.setdefault(login, set()).add(row["number"])
+        for pr in row.get("pulls") or []:
+            pulled.setdefault(pr["author"], set()).add(row["number"])
         for login in row.get("interested", []):
-            asked[login] = asked.get(login, 0) + 1
-    over = {login for login in {*assigned, *asked}
-            if assigned.get(login, 0) + asked.get(login, 0) > limit}
+            asked.setdefault(login, set()).add(row["number"])
+    empty = set()
+    on = {login: held.get(login, empty) | pulled.get(login, empty) | asked.get(login, empty)
+          for login in {*held, *pulled, *asked}}
     for row in rows:
-        row["bulk"] = [{"login": login, "assigned": assigned.get(login, 0), "asked": asked.get(login, 0)}
-                       for login in dict.fromkeys([*row["assignees"], *row.get("interested", [])])
-                       if login in over]
+        row["bulk"] = [
+            {"login": login,
+             "assigned": len(held.get(login, empty)),
+             "pulls": len(pulled.get(login, empty)),
+             # Asked for and not otherwise theirs, so the three never count an issue twice
+             # between "has" and "wants".
+             "asked": len(asked.get(login, empty) - held.get(login, empty) - pulled.get(login, empty)),
+             "total": len(on[login])}
+            for login, numbers in on.items()
+            if row["number"] in numbers and len(numbers) > limit]
 
 
 def issues(repo, labels, stale_after=60, me="", maintainers=(), pulls=None) -> list:

@@ -203,7 +203,7 @@ export function Issues({ title, issues, me, what }: { title: string; issues: Iss
           {unclaimed(issue) && <p className="note">{issue.interested!.join(', ')} asked to work on this and nobody is assigned.</p>}
           {issue.bulk?.map((b) => (
             <p key={b.login} className="note is-urgent">
-              {b.login} holds {plural(b.assigned, 'good first issue')} and has asked for {b.asked} more. One person may hold two.
+              {b.login} is on {plural(b.total ?? b.assigned + b.asked, 'good first issue')}: {b.assigned} assigned, {plural(b.pulls ?? 0, 'pull request')}, {b.asked} asked for. One person may hold two.
             </p>
           ))}
           {issue.stale && <p className="note is-urgent">No activity for {issue.idle_days} days.</p>}

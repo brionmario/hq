@@ -47,8 +47,9 @@ good first issues are analysed:
    for an issue and do not hold it. An unassigned issue with a non-empty `interested` is
    someone waiting to be told yes.
 2. **Bulk claims are flagged.** One person may hold at most two (`max_per_person` in
-   `parity.config.yaml`). `bulk` on an issue lists anyone on it whose assigned and
-   asked-for issues together exceed that, with both counts. Name the person and every
+   `parity.config.yaml`). `bulk` on an issue lists anyone on it who is on more than that,
+   counting an issue once if it is assigned to them, has their open pull request, or
+   they asked for it, with each count and the `total`. Name the person and every
    issue involved, not just the count.
 3. **No reply is missed.** `waiting_on` says whose move it is, from who commented last
    (bots do not count). `"me"` is an issue I opened or commented on where someone else
