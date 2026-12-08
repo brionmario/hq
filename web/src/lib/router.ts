@@ -22,6 +22,7 @@ export const ROUTES = {
   parity: '/thunderid/sdk-parity',
   pulls: '/thunderid/pull-requests',
   starters: '/thunderid/good-first-issues',
+  board: '/thunderid/contributor-board',
   audit: '/thunderid/issue-audit',
   about: '/thunderid/how-parity-is-measured',
   medmark: '/medmark/issues',

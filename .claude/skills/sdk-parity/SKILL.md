@@ -58,6 +58,10 @@ good first issues are analysed:
    An assigned issue gone stale is worse than an unassigned one: it is blocked by someone
    who has left.
 
+`pulls` lists the open pull requests that would close an issue, with their authors. Who is
+working on an issue is the pull request author first, then the assignee, then whoever
+asked: the contributor board page draws exactly that, one column per stage.
+
 `interested` is matched on the wording of a comment, so read the thread before telling
 anyone they are over the limit.
 

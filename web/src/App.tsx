@@ -4,6 +4,7 @@ import { scored, useData, type Data } from './lib/data'
 import { needs } from './lib/needs'
 import { ROUTES, useRoute } from './lib/router'
 import { About } from './pages/About'
+import { Board } from './pages/Board'
 import { Feed, Issues, Pulls } from './pages/Lists'
 import { Parity } from './pages/Parity'
 import { Today } from './pages/Today'
@@ -25,6 +26,7 @@ const TITLES: Record<string, string> = {
   [ROUTES.about]: 'How parity is measured',
   [ROUTES.pulls]: 'Pull requests',
   [ROUTES.starters]: 'Good first issues',
+  [ROUTES.board]: 'Contributor board',
   [ROUTES.audit]: 'Issue audit',
   [ROUTES.medmark]: 'Medmark issues',
   [ROUTES.opencv]: 'OpenCV issues',
@@ -41,6 +43,7 @@ function sections(data?: Data): Section[] {
         { label: 'SDK parity', route: ROUTES.parity, count: parity && String(scored(parity).length) },
         { label: 'Pull requests', route: ROUTES.pulls, count: count(parity?.pullRequests) },
         { label: 'Good first issues', route: ROUTES.starters, count: count(parity?.goodFirstIssues) },
+        { label: 'Contributor board', route: ROUTES.board },
         { label: 'Issue audit', route: ROUTES.audit, count: feedCount(data, 'issue-audit') },
       ] satisfies NavItem[],
     },
@@ -78,6 +81,8 @@ function Page({ route, data }: { route: string; data: Data }) {
       return <Issues key="dx" title="Developer experience" what="DX issues" issues={parity.issues} me={me} />
     case ROUTES.starters:
       return <Issues key="starters" title="Good first issues" what="Good first issues" issues={parity.goodFirstIssues} me={me} />
+    case ROUTES.board:
+      return <Board issues={parity.goodFirstIssues} me={me} />
     case ROUTES.audit:
       return <Feed key="audit" title="Issue audit" entries={feeds['issue-audit']} path="feeds/issue-audit/" writer="The daily audit job" />
     case ROUTES.medmark:

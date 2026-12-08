@@ -164,12 +164,7 @@ export function Issues({ title, issues, me, what }: { title: string; issues: Iss
         { id: 'mine', label: 'Yours', match: (i) => i.issue.assignees.includes(me) },
         { id: 'waiting-me', label: 'Waiting on you', match: (i) => i.issue.waiting_on === 'me' },
         { id: 'waiting-maintainers', label: 'Waiting on maintainers', match: (i) => i.issue.waiting_on === 'maintainers' },
-        ...(starters
-          ? [
-              { id: 'interested', label: 'Interested, unassigned', match: (i: IssueItem) => unclaimed(i.issue) },
-              { id: 'bulk', label: 'Bulk claims', match: (i: IssueItem) => bulky(i.issue) },
-            ]
-          : []),
+        ...(starters ? [{ id: 'interested', label: 'Interested, unassigned', match: (i: IssueItem) => unclaimed(i.issue) }] : []),
         { id: 'unassigned', label: 'Unassigned', match: (i) => i.issue.assignees.length === 0 },
         { id: 'stale', label: 'Stale', match: (i) => i.issue.stale },
       ],
@@ -200,7 +195,7 @@ export function Issues({ title, issues, me, what }: { title: string; issues: Iss
               ['Milestone', issue.milestone || <span className="dim">None</span>],
               ['Last activity', ago(issue.idle_days)],
               ['Comments', String(issue.comments)],
-              ...(issue.interested?.length ? [['Asked for it', <span className="people">{issue.interested.map((a) => <Person key={a} login={a} name={a} />)}</span>] as [string, React.ReactNode]] : []),
+              ...(issue.interested?.length ? [['Asked for it', <span key="asked" className="people">{issue.interested.map((a) => <Person key={a} login={a} name={a} />)}</span>] as [string, React.ReactNode]] : []),
             ]}
           />
           {issue.waiting_on === 'me' && <p className="note is-urgent">Waiting on you: {issue.waiting_from} commented {ago(issue.waiting_days ?? 0)} and you have not replied.</p>}

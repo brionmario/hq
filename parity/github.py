@@ -76,7 +76,21 @@ def pull_requests(repos, stale_after=14) -> list:
 
 
 ISSUE_FIELDS = ("number,title,labels,milestone,assignees,author,createdAt,updatedAt,"
-                "url,comments")
+                "url,comments,closedByPullRequestsReferences")
+
+
+def open_pulls(repo) -> dict:
+    """Open pull requests in one repository by number, for telling who is working on what.
+
+    An issue only names the pull requests that would close it, not who wrote them or
+    whether they are still open, and a contributor who opens one without being assigned
+    is working on the issue all the same.
+    """
+    rows = _gh(["pr", "list", "--repo", repo, "--state", "open", "--limit", "1000",
+                "--json", "number,author,isDraft,url"], timeout=120)
+    return {pr["number"]: {"number": pr["number"], "url": pr["url"],
+                           "author": (pr.get("author") or {}).get("login", "unknown"),
+                           "draft": pr.get("isDraft", False)} for pr in rows}
 
 
 # How GitHub describes a commenter who can act on the repository. Anyone else is outside.
@@ -159,7 +173,7 @@ def flag_bulk(rows, limit=2) -> None:
                        if login in over]
 
 
-def issues(repo, labels, stale_after=60, me="", maintainers=()) -> list:
+def issues(repo, labels, stale_after=60, me="", maintainers=(), pulls=None) -> list:
     """Open issues in one repository carrying every one of `labels`."""
     args = ["issue", "list", "--repo", repo, "--state", "open",
             "--limit", "300", "--json", ISSUE_FIELDS]
@@ -186,6 +200,11 @@ def issues(repo, labels, stale_after=60, me="", maintainers=()) -> list:
             "idle_days": _age_days(issue["updatedAt"]),
             **_waiting(issue, me, maintainers),
             "interested": _interested(issue, me, maintainers),
+            # Only the linked pull requests that are still open; `pulls` is None when the
+            # caller did not ask, and the field is then left out rather than left empty.
+            **({"pulls": [pulls[ref["number"]]
+                          for ref in issue.get("closedByPullRequestsReferences") or []
+                          if ref["number"] in pulls]} if pulls is not None else {}),
         })
         out[-1]["stale"] = out[-1]["idle_days"] >= stale_after
     out.sort(key=lambda i: (i["kind"], -i["opened_days"]))
@@ -226,7 +245,7 @@ def collect(cfg) -> dict:
         try:
             result["good_first_issues"] = issues(
                 gfi["repo"], gfi.get("labels") or [], gfi.get("stale_after_days", 60),
-                me, maintainers)
+                me, maintainers, open_pulls(gfi["repo"]))
             # A maintainer holding several is ownership, not collecting.
             flag_bulk(result["good_first_issues"], gfi.get("max_per_person", 2))
             for row in result["good_first_issues"]:

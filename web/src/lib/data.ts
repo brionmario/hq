@@ -106,6 +106,8 @@ export interface Issue {
   interested?: string[]
   /** People on this issue who hold or have asked for more issues than one person may. */
   bulk?: { login: string; assigned: number; asked: number }[]
+  /** Open pull requests that would close the issue. Absent when they were not read. */
+  pulls?: { number: number; url: string; author: string; draft: boolean }[]
 }
 
 export interface Parity {

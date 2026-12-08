@@ -1,4 +1,4 @@
-import { CircleAlert, GitPullRequest, MessageSquare, Users } from 'lucide-react'
+import { CircleAlert, GitPullRequest, MessageSquare } from 'lucide-react'
 import { BarList, TrendChart } from '../components/charts'
 import { Unavailable } from '../components/common'
 import { Avatar } from '../components/Inbox'
@@ -11,7 +11,6 @@ import { href, ROUTES } from '../lib/router'
 const COLUMNS: { kind: NeedKind; name: string }[] = [
   { kind: 'merge', name: 'Ready to merge' },
   { kind: 'reply', name: 'Waiting on your reply' },
-  { kind: 'bulk', name: 'Bulk claims' },
   { kind: 'stalled', name: 'Stalled' },
   { kind: 'no-review', name: 'Yours, no review' },
   { kind: 'review', name: 'New to review' },
@@ -24,7 +23,6 @@ function Card({ need }: { need: Need }) {
       <span className={`row-icon state-${need.kind}`}>
         {need.kind === 'feed' ? <CircleAlert size={16} aria-hidden="true" />
           : need.kind === 'reply' ? <MessageSquare size={16} aria-hidden="true" />
-          : need.kind === 'bulk' ? <Users size={16} aria-hidden="true" />
           : <GitPullRequest size={16} aria-hidden="true" />}
       </span>
       <span className="row-main">
@@ -111,7 +109,7 @@ export function Today({ data }: { data: Data }) {
   const gaps = caps.filter((c) => Object.values(c.sdks).some((f) => f.status === 'missing' || f.status === 'partial')).length
   const columns = COLUMNS.map((column) => ({ ...column, cards: waiting.filter((need) => need.kind === column.kind) })).filter(
     // Columns that are usually empty only appear when they have something in them.
-    (column) => column.cards.length > 0 || !['feed', 'reply', 'bulk'].includes(column.kind),
+    (column) => column.cards.length > 0 || !['feed', 'reply'].includes(column.kind),
   )
   const count = (kind: NeedKind) => waiting.filter((need) => need.kind === kind).length
   const regressions = history.diff?.regressions.length ?? 0
