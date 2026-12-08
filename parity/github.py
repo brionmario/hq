@@ -15,6 +15,7 @@ identical once rendered.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 from datetime import datetime, timezone
@@ -78,7 +79,87 @@ ISSUE_FIELDS = ("number,title,labels,milestone,assignees,author,createdAt,update
                 "url,comments")
 
 
-def issues(repo, labels, stale_after=60) -> list:
+# How GitHub describes a commenter who can act on the repository. Anyone else is outside.
+MAINTAINER = {"OWNER", "MEMBER", "COLLABORATOR"}
+
+
+def _waiting(issue, me, maintainers=()) -> dict:
+    """Whose move it is, read from who spoke last.
+
+    Waiting on `me`: an issue I opened or commented on, where someone else has commented
+    since. Waiting on maintainers: the last word is an outside contributor's and nobody
+    who can act on the repository has answered it. The first wins when both hold, since I
+    am one of the maintainers and the thread is already mine.
+
+    Bots are skipped: a stale-bot nudge is not a reply, and must not clear the wait.
+
+    GitHub only reports MEMBER for people whose membership the token can see, so a token
+    from outside the organisation undercounts maintainers. `maintainers` names them
+    explicitly for that case.
+    """
+    comments = [c for c in issue.get("comments") or []
+                if not (c.get("author") or {}).get("is_bot")
+                and not ((c.get("author") or {}).get("login") or "").endswith("[bot]")]
+    if not comments:
+        return {}
+    login = lambda c: (c.get("author") or {}).get("login", "")
+    last = comments[-1]
+    by = login(last)
+    found = {"waiting_from": by, "waiting_days": _age_days(last["createdAt"])}
+    involved = (issue.get("author") or {}).get("login") == me or any(login(c) == me for c in comments)
+    if me and involved:
+        return {"waiting_on": "me", **found} if by != me else {}
+    if by != me and by not in maintainers and last.get("authorAssociation") not in MAINTAINER:
+        return {"waiting_on": "maintainers", **found}
+    return {}
+
+
+# How a newcomer asks for an issue. Deliberately narrow: counting every comment as a claim
+# would accuse people who were only discussing the problem.
+INTEREST = re.compile(
+    r"\b(assign|work(ing)? on|take (this|it)|pick (this|it)|interested|"
+    r"can i|could i|may i|i'?d like|i would like|i'?ll (take|fix|do)|contribut)", re.I)
+
+
+def _interested(issue, me, maintainers=()) -> list:
+    """Outside contributors who asked for this issue and were not given it."""
+    assigned = {a["login"] for a in issue.get("assignees") or []}
+    out = []
+    for c in issue.get("comments") or []:
+        author = c.get("author") or {}
+        login = author.get("login", "")
+        if (not login or author.get("is_bot") or login.endswith("[bot]") or login == me
+                or login in maintainers or login in assigned or login in out
+                or c.get("authorAssociation") in MAINTAINER):
+            continue
+        if INTEREST.search(c.get("body") or ""):
+            out.append(login)
+    return out
+
+
+def flag_bulk(rows, limit=2) -> None:
+    """Mark the people holding or asking for more issues than one person may have.
+
+    Good first issues are for spreading the work across newcomers, so one person is meant
+    to hold at most `limit`. Holding more is over the limit; holding and asking for more
+    than that together is someone trying to collect them. Both are named on every issue
+    they touch, with the counts, so the reply can be specific.
+    """
+    assigned, asked = {}, {}
+    for row in rows:
+        for login in row["assignees"]:
+            assigned[login] = assigned.get(login, 0) + 1
+        for login in row.get("interested", []):
+            asked[login] = asked.get(login, 0) + 1
+    over = {login for login in {*assigned, *asked}
+            if assigned.get(login, 0) + asked.get(login, 0) > limit}
+    for row in rows:
+        row["bulk"] = [{"login": login, "assigned": assigned.get(login, 0), "asked": asked.get(login, 0)}
+                       for login in dict.fromkeys([*row["assignees"], *row.get("interested", [])])
+                       if login in over]
+
+
+def issues(repo, labels, stale_after=60, me="", maintainers=()) -> list:
     """Open issues in one repository carrying every one of `labels`."""
     args = ["issue", "list", "--repo", repo, "--state", "open",
             "--limit", "300", "--json", ISSUE_FIELDS]
@@ -103,6 +184,8 @@ def issues(repo, labels, stale_after=60) -> list:
             "comments": len(issue.get("comments") or []),
             "opened_days": _age_days(issue["createdAt"]),
             "idle_days": _age_days(issue["updatedAt"]),
+            **_waiting(issue, me, maintainers),
+            "interested": _interested(issue, me, maintainers),
         })
         out[-1]["stale"] = out[-1]["idle_days"] >= stale_after
     out.sort(key=lambda i: (i["kind"], -i["opened_days"]))
@@ -118,6 +201,8 @@ def collect(cfg) -> dict:
     gh_cfg = (cfg or {}).get("github") or {}
     result = {"pull_requests": None, "issues": None, "good_first_issues": None,
               "errors": []}
+    me = gh_cfg.get("me", "")
+    maintainers = set(gh_cfg.get("maintainers") or [])
 
     prs = gh_cfg.get("pull_requests") or {}
     if prs.get("repos"):
@@ -131,7 +216,8 @@ def collect(cfg) -> dict:
     if iss.get("repo"):
         try:
             result["issues"] = issues(
-                iss["repo"], iss.get("labels") or [], iss.get("stale_after_days", 60))
+                iss["repo"], iss.get("labels") or [], iss.get("stale_after_days", 60),
+                me, maintainers)
         except Exception as exc:
             result["errors"].append(f"Issues could not be fetched: {exc}")
 
@@ -139,7 +225,12 @@ def collect(cfg) -> dict:
     if gfi.get("repo"):
         try:
             result["good_first_issues"] = issues(
-                gfi["repo"], gfi.get("labels") or [], gfi.get("stale_after_days", 60))
+                gfi["repo"], gfi.get("labels") or [], gfi.get("stale_after_days", 60),
+                me, maintainers)
+            # A maintainer holding several is ownership, not collecting.
+            flag_bulk(result["good_first_issues"], gfi.get("max_per_person", 2))
+            for row in result["good_first_issues"]:
+                row["bulk"] = [b for b in row["bulk"] if b["login"] != me and b["login"] not in maintainers]
         except Exception as exc:
             result["errors"].append(f"Good first issues could not be fetched: {exc}")
 

@@ -124,19 +124,28 @@ export function Issues({ title, issues, me, what }: { title: string; issues: Iss
   if (issues === null) return (<div className="panel"><Unavailable what={what} /></div>)
 
   const kind = (issue: Issue) => issue.kind.replace('Type/', '') || 'No type label'
+  const waiting = (issue: Issue) => (issue.waiting_on === 'me' ? 'Waiting on you' : issue.waiting_on === 'maintainers' ? 'Waiting on maintainers' : '')
   const labels = distinguishing(issues, (issue) => labelsOf(issue.labels))
+  // Someone asked for it and nobody holds it: the case the list exists to not miss.
+  const unclaimed = (issue: Issue) => issue.assignees.length === 0 && (issue.interested?.length ?? 0) > 0
+  const bulky = (issue: Issue) => (issue.bulk?.length ?? 0) > 0
+  const starters = issues.some((issue) => issue.interested !== undefined)
   const items: IssueItem[] = [...issues]
     .sort((a, b) => a.idle_days - b.idle_days)
     .map((issue) => ({
       id: issue.url,
       issue,
       kicker: kind(issue),
+      tone: issue.waiting_on === 'me' ? ('bad' as const) : undefined,
       icon: <CircleDot size={16} className="state-open" aria-label="Open issue" />,
       title: issue.title,
       labels: labels(issue),
       people: issue.assignees,
       meta: (
         <>
+          {issue.waiting_on && <Pill tone={issue.waiting_on === 'me' ? 'bad' : 'quiet'}>{waiting(issue)}</Pill>}
+          {unclaimed(issue) && <Pill tone="info">{plural(issue.interested!.length, 'person', 'people')} interested</Pill>}
+          {bulky(issue) && <Pill tone="bad">Bulk claim</Pill>}
           <span className="mono">#{issue.number}</span>
           {issue.author && <span>{issue.author === me ? 'you' : issue.author} opened {ago(issue.opened_days)}</span>}
           <Updated idle={issue.idle_days} stale={issue.stale} />
@@ -153,6 +162,14 @@ export function Issues({ title, issues, me, what }: { title: string; issues: Iss
       queues: [
         { id: 'all', label: 'Everything', match: () => true },
         { id: 'mine', label: 'Yours', match: (i) => i.issue.assignees.includes(me) },
+        { id: 'waiting-me', label: 'Waiting on you', match: (i) => i.issue.waiting_on === 'me' },
+        { id: 'waiting-maintainers', label: 'Waiting on maintainers', match: (i) => i.issue.waiting_on === 'maintainers' },
+        ...(starters
+          ? [
+              { id: 'interested', label: 'Interested, unassigned', match: (i: IssueItem) => unclaimed(i.issue) },
+              { id: 'bulk', label: 'Bulk claims', match: (i: IssueItem) => bulky(i.issue) },
+            ]
+          : []),
         { id: 'unassigned', label: 'Unassigned', match: (i) => i.issue.assignees.length === 0 },
         { id: 'stale', label: 'Stale', match: (i) => i.issue.stale },
       ],
@@ -183,8 +200,17 @@ export function Issues({ title, issues, me, what }: { title: string; issues: Iss
               ['Milestone', issue.milestone || <span className="dim">None</span>],
               ['Last activity', ago(issue.idle_days)],
               ['Comments', String(issue.comments)],
+              ...(issue.interested?.length ? [['Asked for it', <span className="people">{issue.interested.map((a) => <Person key={a} login={a} name={a} />)}</span>] as [string, React.ReactNode]] : []),
             ]}
           />
+          {issue.waiting_on === 'me' && <p className="note is-urgent">Waiting on you: {issue.waiting_from} commented {ago(issue.waiting_days ?? 0)} and you have not replied.</p>}
+          {issue.waiting_on === 'maintainers' && <p className="note">Waiting on maintainers: {issue.waiting_from}, an outside contributor, commented {ago(issue.waiting_days ?? 0)} and no maintainer has replied.</p>}
+          {unclaimed(issue) && <p className="note">{issue.interested!.join(', ')} asked to work on this and nobody is assigned.</p>}
+          {issue.bulk?.map((b) => (
+            <p key={b.login} className="note is-urgent">
+              {b.login} holds {plural(b.assigned, 'good first issue')} and has asked for {b.asked} more. One person may hold two.
+            </p>
+          ))}
           {issue.stale && <p className="note is-urgent">No activity for {issue.idle_days} days.</p>}
           {issue.assignees.length === 0 && <p className="note">Nobody is assigned.</p>}
         </>

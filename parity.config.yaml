@@ -83,6 +83,10 @@ sdks:
 github:
   # Whose dashboard this is. "Needs you" and every "yours" marker are decided against it.
   me: brionmario
+  # An issue is "waiting on maintainers" when its last comment is from someone outside the
+  # project. GitHub says who is inside, but only for memberships the token can see; name
+  # anyone it gets wrong here.
+  maintainers: []
   pull_requests:
     repos:
       - thunder-id/javascript-sdks
@@ -100,6 +104,9 @@ github:
     repo: thunder-id/thunderid
     labels: ["good first issue"]
     stale_after_days: 60
+    # These exist to spread work across newcomers. Anyone holding or asking for more than
+    # this many between them is flagged.
+    max_per_person: 2
 
 # The weekly watch over the personal projects. These are not measured against anything -
 # there is no parity question to ask of a resume builder - so they are not SDK entries and

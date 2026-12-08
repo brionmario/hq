@@ -38,6 +38,29 @@ through the `gh` CLI, and are in `web/public/data/parity.json` under `pullReques
 request and an unassigned issue are findings in their own right; a change open in one SDK
 repository and nowhere else is the parity page's problem arriving early.
 
+### Good first issues
+
+The list exists for four things. Report against each of them, in this order, every time
+good first issues are analysed:
+
+1. **Nobody interested is missed.** `interested` names the outside contributors who asked
+   for an issue and do not hold it. An unassigned issue with a non-empty `interested` is
+   someone waiting to be told yes.
+2. **Bulk claims are flagged.** One person may hold at most two (`max_per_person` in
+   `parity.config.yaml`). `bulk` on an issue lists anyone on it whose assigned and
+   asked-for issues together exceed that, with both counts. Name the person and every
+   issue involved, not just the count.
+3. **No reply is missed.** `waiting_on` says whose move it is, from who commented last
+   (bots do not count). `"me"` is an issue I opened or commented on where someone else
+   has commented since. `"maintainers"` is an outside contributor's comment no maintainer
+   has answered. `waiting_from` and `waiting_days` name the commenter and the age.
+4. **Stale issues are flagged.** `stale` is true past `stale_after_days` without activity.
+   An assigned issue gone stale is worse than an unassigned one: it is blocked by someone
+   who has left.
+
+`interested` is matched on the wording of a comment, so read the thread before telling
+anyone they are over the limit.
+
 If a live section says it could not be read, that is a failed call, not an empty result.
 Never report it as "nothing open".
 

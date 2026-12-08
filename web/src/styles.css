@@ -1070,8 +1070,12 @@ section {
 .dot-stalled {
   background: var(--bad);
 }
-.dot-review {
+.dot-review,
+.dot-reply {
   background: var(--info);
+}
+.dot-bulk {
+  background: var(--bad);
 }
 .card {
   display: flex;
@@ -2217,8 +2221,12 @@ main:has(> .inbox) {
 .state-stalled {
   color: var(--bad);
 }
-.state-review {
+.state-review,
+.state-reply {
   color: var(--info);
+}
+.state-bulk {
+  color: var(--bad);
 }
 .state-no-review,
 .state-feed {

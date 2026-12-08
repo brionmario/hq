@@ -97,6 +97,15 @@ export interface Issue {
   opened_days: number
   idle_days: number
   stale: boolean
+  /** Whose move it is, from who commented last. Absent when nobody is being waited on. */
+  waiting_on?: 'me' | 'maintainers'
+  /** Who left the comment that is waiting, and how long ago. */
+  waiting_from?: string
+  waiting_days?: number
+  /** Outside contributors who asked for the issue and do not hold it. */
+  interested?: string[]
+  /** People on this issue who hold or have asked for more issues than one person may. */
+  bulk?: { login: string; assigned: number; asked: number }[]
 }
 
 export interface Parity {
