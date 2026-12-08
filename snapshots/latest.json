@@ -70,6 +70,26 @@
         "javascript": "supported"
       }
     },
+    "config:bypass": {
+      "axis": "config",
+      "name": "bypass",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:checkSession": {
+      "axis": "config",
+      "name": "checkSession",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
     "config:clientId": {
       "axis": "config",
       "name": "clientId",
@@ -190,6 +210,16 @@
         "javascript": "supported"
       }
     },
+    "config:ouSwitch": {
+      "axis": "config",
+      "name": "ouSwitch",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
     "config:preferences": {
       "axis": "config",
       "name": "preferences",
@@ -197,6 +227,36 @@
         "android": "supported",
         "flutter": "supported",
         "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "config:proxy": {
+      "axis": "config",
+      "name": "proxy",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:pushedAuthorizationRequests": {
+      "axis": "config",
+      "name": "pushedAuthorizationRequests",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:refresh": {
+      "axis": "config",
+      "name": "refresh",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
         "javascript": "supported"
       }
     },
@@ -230,6 +290,16 @@
         "javascript": "supported"
       }
     },
+    "config:signIn": {
+      "axis": "config",
+      "name": "signIn",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
     "config:signInOptions": {
       "axis": "config",
       "name": "signInOptions",
@@ -243,6 +313,16 @@
     "config:signInUrl": {
       "axis": "config",
       "name": "signInUrl",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:signOut": {
+      "axis": "config",
+      "name": "signOut",
       "sdks": {
         "android": "supported",
         "flutter": "supported",
@@ -283,6 +363,16 @@
     "config:storage": {
       "axis": "config",
       "name": "storage",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:token": {
+      "axis": "config",
+      "name": "token",
       "sdks": {
         "android": "supported",
         "flutter": "supported",
@@ -370,26 +460,6 @@
         "javascript": "supported"
       }
     },
-    "extra:evaluateaccess": {
-      "axis": "extra",
-      "name": "evaluateAccess",
-      "sdks": {
-        "android": "missing",
-        "flutter": "missing",
-        "ios": "missing",
-        "javascript": "supported"
-      }
-    },
-    "extra:evaluateaccesses": {
-      "axis": "extra",
-      "name": "evaluateAccesses",
-      "sdks": {
-        "android": "missing",
-        "flutter": "missing",
-        "ios": "missing",
-        "javascript": "supported"
-      }
-    },
     "extra:executeembeddedselfflow": {
       "axis": "extra",
       "name": "executeEmbeddedSelfFlow",
@@ -410,16 +480,6 @@
         "javascript": "missing"
       }
     },
-    "extra:getaccessibleorganizationunits": {
-      "axis": "extra",
-      "name": "getAccessibleOrganizationUnits",
-      "sdks": {
-        "android": "supported",
-        "flutter": "missing",
-        "ios": "missing",
-        "javascript": "missing"
-      }
-    },
     "extra:getauthorizerequesturl": {
       "axis": "extra",
       "name": "getAuthorizeRequestUrl",
@@ -435,16 +495,6 @@
       "name": "getCrypto",
       "sdks": {
         "android": "missing",
-        "flutter": "missing",
-        "ios": "missing",
-        "javascript": "supported"
-      }
-    },
-    "extra:getcurrentorganizationunit": {
-      "axis": "extra",
-      "name": "getCurrentOrganizationUnit",
-      "sdks": {
-        "android": "supported",
         "flutter": "missing",
         "ios": "missing",
         "javascript": "supported"
@@ -730,16 +780,6 @@
         "javascript": "supported"
       }
     },
-    "extra:searchactions": {
-      "axis": "extra",
-      "name": "searchActions",
-      "sdks": {
-        "android": "missing",
-        "flutter": "missing",
-        "ios": "missing",
-        "javascript": "supported"
-      }
-    },
     "extra:signinsilently": {
       "axis": "extra",
       "name": "signInSilently",
@@ -780,16 +820,6 @@
         "javascript": "missing"
       }
     },
-    "extra:switchorganizationunit": {
-      "axis": "extra",
-      "name": "switchOrganizationUnit",
-      "sdks": {
-        "android": "supported",
-        "flutter": "missing",
-        "ios": "missing",
-        "javascript": "supported"
-      }
-    },
     "extra:track": {
       "axis": "extra",
       "name": "track",
@@ -813,16 +843,6 @@
     "extra:trackpageview": {
       "axis": "extra",
       "name": "trackPageView",
-      "sdks": {
-        "android": "supported",
-        "flutter": "supported",
-        "ios": "missing",
-        "javascript": "supported"
-      }
-    },
-    "extra:updateusercredentials": {
-      "axis": "extra",
-      "name": "updateUserCredentials",
       "sdks": {
         "android": "supported",
         "flutter": "supported",
@@ -1070,6 +1090,26 @@
         "javascript": "missing"
       }
     },
+    "surface:evaluateAccess": {
+      "axis": "surface",
+      "name": "evaluateAccess",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "surface:evaluateAccesses": {
+      "axis": "surface",
+      "name": "evaluateAccesses",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
     "surface:exchangeToken": {
       "axis": "surface",
       "name": "exchangeToken",
@@ -1090,6 +1130,16 @@
         "javascript": "supported"
       }
     },
+    "surface:getAccessibleOrganizationUnits": {
+      "axis": "surface",
+      "name": "getAccessibleOrganizationUnits",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
     "surface:getConfiguration": {
       "axis": "surface",
       "name": "getConfiguration",
@@ -1097,6 +1147,16 @@
         "android": "supported",
         "flutter": "missing",
         "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "surface:getCurrentOrganizationUnit": {
+      "axis": "surface",
+      "name": "getCurrentOrganizationUnit",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
         "javascript": "supported"
       }
     },
@@ -1200,6 +1260,16 @@
         "javascript": "supported"
       }
     },
+    "surface:organizationUnitId": {
+      "axis": "surface",
+      "name": "organizationUnitId",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
     "surface:reInitialize": {
       "axis": "surface",
       "name": "reInitialize",
@@ -1207,6 +1277,16 @@
         "android": "supported",
         "flutter": "supported",
         "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "surface:searchActions": {
+      "axis": "surface",
+      "name": "searchActions",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
         "javascript": "supported"
       }
     },
@@ -1270,6 +1350,16 @@
         "javascript": "missing"
       }
     },
+    "surface:switchOrganizationUnit": {
+      "axis": "surface",
+      "name": "switchOrganizationUnit",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
     "surface:unsuspendMeAgent": {
       "axis": "surface",
       "name": "unsuspendMeAgent",
@@ -1290,6 +1380,16 @@
         "javascript": "missing"
       }
     },
+    "surface:updateUserCredentials": {
+      "axis": "surface",
+      "name": "updateUserCredentials",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
     "surface:updateUserProfile": {
       "axis": "surface",
       "name": "updateUserProfile",
@@ -1301,15 +1401,15 @@
       }
     }
   },
-  "generated": "2026-12-07 08:48 UTC",
+  "generated": "2026-12-08 05:31 UTC",
   "product": {
     "branch": "main",
-    "commit": "a6674b0"
+    "commit": "03e8400"
   },
   "sdks": {
-    "android": "5b583b7",
-    "flutter": "b54cefd",
-    "ios": "bb917f6",
-    "javascript": "ba67f66"
+    "android": "65e201f",
+    "flutter": "204935e",
+    "ios": "0076246",
+    "javascript": "5681c4f"
   }
 }

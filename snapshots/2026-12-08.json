@@ -1,0 +1,1415 @@
+{
+  "capabilities": {
+    "config:afterSignInUrl": {
+      "axis": "config",
+      "name": "afterSignInUrl",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:afterSignOutUrl": {
+      "axis": "config",
+      "name": "afterSignOutUrl",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:allowedExternalUrls": {
+      "axis": "config",
+      "name": "allowedExternalUrls",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "config:applicationId": {
+      "axis": "config",
+      "name": "applicationId",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:authorizationDetails": {
+      "axis": "config",
+      "name": "authorizationDetails",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:backchannelLogout": {
+      "axis": "config",
+      "name": "backchannelLogout",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "config:baseUrl": {
+      "axis": "config",
+      "name": "baseUrl",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:bypass": {
+      "axis": "config",
+      "name": "bypass",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:checkSession": {
+      "axis": "config",
+      "name": "checkSession",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:clientId": {
+      "axis": "config",
+      "name": "clientId",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:clientSecret": {
+      "axis": "config",
+      "name": "clientSecret",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:components": {
+      "axis": "config",
+      "name": "components",
+      "sdks": {
+        "android": "na",
+        "flutter": "supported",
+        "ios": "na",
+        "javascript": "supported"
+      }
+    },
+    "config:discovery": {
+      "axis": "config",
+      "name": "discovery",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:endpoints": {
+      "axis": "config",
+      "name": "endpoints",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:extensions": {
+      "axis": "config",
+      "name": "extensions",
+      "sdks": {
+        "android": "na",
+        "flutter": "supported",
+        "ios": "na",
+        "javascript": "supported"
+      }
+    },
+    "config:grantType": {
+      "axis": "config",
+      "name": "grantType",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:http": {
+      "axis": "config",
+      "name": "http",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:instanceId": {
+      "axis": "config",
+      "name": "instanceId",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:mode": {
+      "axis": "config",
+      "name": "mode",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:organizationChain": {
+      "axis": "config",
+      "name": "organizationChain",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "config:organizationHandle": {
+      "axis": "config",
+      "name": "organizationHandle",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:ouSwitch": {
+      "axis": "config",
+      "name": "ouSwitch",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:preferences": {
+      "axis": "config",
+      "name": "preferences",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "config:proxy": {
+      "axis": "config",
+      "name": "proxy",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:pushedAuthorizationRequests": {
+      "axis": "config",
+      "name": "pushedAuthorizationRequests",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:refresh": {
+      "axis": "config",
+      "name": "refresh",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:scopes": {
+      "axis": "config",
+      "name": "scopes",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:session": {
+      "axis": "config",
+      "name": "session",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:sessionSecret": {
+      "axis": "config",
+      "name": "sessionSecret",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "config:signIn": {
+      "axis": "config",
+      "name": "signIn",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:signInOptions": {
+      "axis": "config",
+      "name": "signInOptions",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:signInUrl": {
+      "axis": "config",
+      "name": "signInUrl",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:signOut": {
+      "axis": "config",
+      "name": "signOut",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:signOutOptions": {
+      "axis": "config",
+      "name": "signOutOptions",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:signUpOptions": {
+      "axis": "config",
+      "name": "signUpOptions",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:signUpUrl": {
+      "axis": "config",
+      "name": "signUpUrl",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:storage": {
+      "axis": "config",
+      "name": "storage",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:token": {
+      "axis": "config",
+      "name": "token",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "config:tokenLifecycle": {
+      "axis": "config",
+      "name": "tokenLifecycle",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "config:tokenRequest": {
+      "axis": "config",
+      "name": "tokenRequest",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "config:tokenValidation": {
+      "axis": "config",
+      "name": "tokenValidation",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "extra:buildsigninurl": {
+      "axis": "extra",
+      "name": "buildSignInURL",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "missing"
+      }
+    },
+    "extra:checksession": {
+      "axis": "extra",
+      "name": "checkSession",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:continuefederatedauth": {
+      "axis": "extra",
+      "name": "continueFederatedAuth",
+      "sdks": {
+        "android": "missing",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:disablehttphandler": {
+      "axis": "extra",
+      "name": "disableHttpHandler",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:enablehttphandler": {
+      "axis": "extra",
+      "name": "enableHttpHandler",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:executeembeddedselfflow": {
+      "axis": "extra",
+      "name": "executeEmbeddedSelfFlow",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:flushtelemetry": {
+      "axis": "extra",
+      "name": "flushTelemetry",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:getauthorizerequesturl": {
+      "axis": "extra",
+      "name": "getAuthorizeRequestUrl",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:getcrypto": {
+      "axis": "extra",
+      "name": "getCrypto",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:getdiscoveryresponse": {
+      "axis": "extra",
+      "name": "getDiscoveryResponse",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:getflowmeta": {
+      "axis": "extra",
+      "name": "getFlowMeta",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "missing"
+      }
+    },
+    "extra:getflows": {
+      "axis": "extra",
+      "name": "getFlows",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:getgrantedpermissions": {
+      "axis": "extra",
+      "name": "getGrantedPermissions",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:gethttpclient": {
+      "axis": "extra",
+      "name": "getHttpClient",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:getinstanceid": {
+      "axis": "extra",
+      "name": "getInstanceId",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:getoautherrormessage": {
+      "axis": "extra",
+      "name": "getOAuthErrorMessage",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:getobosigninurl": {
+      "axis": "extra",
+      "name": "getOBOSignInURL",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:getstoragemanager": {
+      "axis": "extra",
+      "name": "getStorageManager",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:getsupportedauthorizationdetailstype": {
+      "axis": "extra",
+      "name": "getSupportedAuthorizationDetailsType",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:getsupportedauthorizationdetailstypes": {
+      "axis": "extra",
+      "name": "getSupportedAuthorizationDetailsTypes",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:getusers": {
+      "axis": "extra",
+      "name": "getUsers",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:getusertypes": {
+      "axis": "extra",
+      "name": "getUserTypes",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:httprequest": {
+      "axis": "extra",
+      "name": "httpRequest",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:httprequestall": {
+      "axis": "extra",
+      "name": "httpRequestAll",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:initiateciba": {
+      "axis": "extra",
+      "name": "initiateCIBA",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:isbackendmode": {
+      "axis": "extra",
+      "name": "isBackendMode",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:isinitialized": {
+      "axis": "extra",
+      "name": "isInitialized",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:isouswitchcallback": {
+      "axis": "extra",
+      "name": "isOuSwitchCallback",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:issessionactive": {
+      "axis": "extra",
+      "name": "isSessionActive",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:management": {
+      "axis": "extra",
+      "name": "management",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:on": {
+      "axis": "extra",
+      "name": "on",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:openexternallink": {
+      "axis": "extra",
+      "name": "openExternalLink",
+      "sdks": {
+        "android": "missing",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:performpasskeyauthentication": {
+      "axis": "extra",
+      "name": "performPasskeyAuthentication",
+      "sdks": {
+        "android": "missing",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:performpasskeyregistration": {
+      "axis": "extra",
+      "name": "performPasskeyRegistration",
+      "sdks": {
+        "android": "missing",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:pollciba": {
+      "axis": "extra",
+      "name": "pollCIBA",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:polldeviceauthorization": {
+      "axis": "extra",
+      "name": "pollDeviceAuthorization",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:recover": {
+      "axis": "extra",
+      "name": "recover",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:signinsilently": {
+      "axis": "extra",
+      "name": "signInSilently",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:signinwithredirect": {
+      "axis": "extra",
+      "name": "signInWithRedirect",
+      "sdks": {
+        "android": "missing",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:startautorefreshtoken": {
+      "axis": "extra",
+      "name": "startAutoRefreshToken",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:startdeviceauthorization": {
+      "axis": "extra",
+      "name": "startDeviceAuthorization",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:track": {
+      "axis": "extra",
+      "name": "track",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:tracklink": {
+      "axis": "extra",
+      "name": "trackLink",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:trackpageview": {
+      "axis": "extra",
+      "name": "trackPageView",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "extra:verifyattribute": {
+      "axis": "extra",
+      "name": "verifyAttribute",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:verifydevicecode": {
+      "axis": "extra",
+      "name": "verifyDeviceCode",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:watchsession": {
+      "axis": "extra",
+      "name": "watchSession",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "input:AUTH_FLOW_SELECT": {
+      "axis": "input",
+      "name": "AUTH_FLOW_SELECT",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "input:BOOLEAN_INPUT": {
+      "axis": "input",
+      "name": "BOOLEAN_INPUT",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "input:CONNECTION_SELECT": {
+      "axis": "input",
+      "name": "CONNECTION_SELECT",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "input:CONSENT_INPUT": {
+      "axis": "input",
+      "name": "CONSENT_INPUT",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "input:DATE_INPUT": {
+      "axis": "input",
+      "name": "DATE_INPUT",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "input:DATE_TIME_INPUT": {
+      "axis": "input",
+      "name": "DATE_TIME_INPUT",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "input:EMAIL_INPUT": {
+      "axis": "input",
+      "name": "EMAIL_INPUT",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "input:HIDDEN": {
+      "axis": "input",
+      "name": "HIDDEN",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "input:NUMBER_INPUT": {
+      "axis": "input",
+      "name": "NUMBER_INPUT",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "input:OTP_INPUT": {
+      "axis": "input",
+      "name": "OTP_INPUT",
+      "sdks": {
+        "android": "missing",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "input:OU_SELECT": {
+      "axis": "input",
+      "name": "OU_SELECT",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "input:PASSWORD_INPUT": {
+      "axis": "input",
+      "name": "PASSWORD_INPUT",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "input:PHONE_INPUT": {
+      "axis": "input",
+      "name": "PHONE_INPUT",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "input:ROLE_SELECT": {
+      "axis": "input",
+      "name": "ROLE_SELECT",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "input:SELECT": {
+      "axis": "input",
+      "name": "SELECT",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "input:TEXT_INPUT": {
+      "axis": "input",
+      "name": "TEXT_INPUT",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "input:USER_SELECT": {
+      "axis": "input",
+      "name": "USER_SELECT",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "input:USER_TYPE_SELECT": {
+      "axis": "input",
+      "name": "USER_TYPE_SELECT",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "surface:clearSession": {
+      "axis": "surface",
+      "name": "clearSession",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "surface:decodeJwtToken": {
+      "axis": "surface",
+      "name": "decodeJwtToken",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "surface:deleteMeAgent": {
+      "axis": "surface",
+      "name": "deleteMeAgent",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "surface:evaluateAccess": {
+      "axis": "surface",
+      "name": "evaluateAccess",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "surface:evaluateAccesses": {
+      "axis": "surface",
+      "name": "evaluateAccesses",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "surface:exchangeToken": {
+      "axis": "surface",
+      "name": "exchangeToken",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "surface:getAccessToken": {
+      "axis": "surface",
+      "name": "getAccessToken",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "surface:getAccessibleOrganizationUnits": {
+      "axis": "surface",
+      "name": "getAccessibleOrganizationUnits",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "surface:getConfiguration": {
+      "axis": "surface",
+      "name": "getConfiguration",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "surface:getCurrentOrganizationUnit": {
+      "axis": "surface",
+      "name": "getCurrentOrganizationUnit",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "surface:getMeAgent": {
+      "axis": "surface",
+      "name": "getMeAgent",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "surface:getMeAgents": {
+      "axis": "surface",
+      "name": "getMeAgents",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "surface:getUser": {
+      "axis": "surface",
+      "name": "getUser",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "surface:getUserProfile": {
+      "axis": "surface",
+      "name": "getUserProfile",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "surface:getUserSchema": {
+      "axis": "surface",
+      "name": "getUserSchema",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "surface:handleBackchannelLogout": {
+      "axis": "surface",
+      "name": "handleBackchannelLogout",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "surface:handleRedirectCallback": {
+      "axis": "surface",
+      "name": "handleRedirectCallback",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "missing"
+      }
+    },
+    "surface:initialize": {
+      "axis": "surface",
+      "name": "initialize",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "surface:isLoading": {
+      "axis": "surface",
+      "name": "isLoading",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "surface:isSignedIn": {
+      "axis": "surface",
+      "name": "isSignedIn",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "surface:organizationUnitId": {
+      "axis": "surface",
+      "name": "organizationUnitId",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "surface:reInitialize": {
+      "axis": "surface",
+      "name": "reInitialize",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "surface:searchActions": {
+      "axis": "surface",
+      "name": "searchActions",
+      "sdks": {
+        "android": "missing",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "surface:setSession": {
+      "axis": "surface",
+      "name": "setSession",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "surface:signIn": {
+      "axis": "surface",
+      "name": "signIn",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "surface:signOut": {
+      "axis": "surface",
+      "name": "signOut",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "surface:signUp": {
+      "axis": "surface",
+      "name": "signUp",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "supported",
+        "javascript": "supported"
+      }
+    },
+    "surface:suspendAllMeAgents": {
+      "axis": "surface",
+      "name": "suspendAllMeAgents",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "surface:suspendMeAgent": {
+      "axis": "surface",
+      "name": "suspendMeAgent",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "surface:switchOrganizationUnit": {
+      "axis": "surface",
+      "name": "switchOrganizationUnit",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "surface:unsuspendMeAgent": {
+      "axis": "surface",
+      "name": "unsuspendMeAgent",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "surface:updateMeAgent": {
+      "axis": "surface",
+      "name": "updateMeAgent",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "surface:updateUserCredentials": {
+      "axis": "surface",
+      "name": "updateUserCredentials",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    },
+    "surface:updateUserProfile": {
+      "axis": "surface",
+      "name": "updateUserProfile",
+      "sdks": {
+        "android": "supported",
+        "flutter": "supported",
+        "ios": "missing",
+        "javascript": "supported"
+      }
+    }
+  },
+  "generated": "2026-12-08 05:31 UTC",
+  "product": {
+    "branch": "main",
+    "commit": "03e8400"
+  },
+  "sdks": {
+    "android": "65e201f",
+    "flutter": "204935e",
+    "ios": "0076246",
+    "javascript": "5681c4f"
+  }
+}
