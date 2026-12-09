@@ -1401,15 +1401,15 @@
       }
     }
   },
-  "generated": "2026-12-08 11:10 UTC",
+  "generated": "2026-12-09 11:53 UTC",
   "product": {
     "branch": "main",
-    "commit": "f6465ef"
+    "commit": "7cbf77b"
   },
   "sdks": {
     "android": "65e201f",
     "flutter": "204935e",
     "ios": "0076246",
-    "javascript": "92d3185"
+    "javascript": "f9bb066"
   }
 }
