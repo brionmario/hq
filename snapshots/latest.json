@@ -560,6 +560,16 @@
         "javascript": "supported"
       }
     },
+    "extra:getmesessions": {
+      "axis": "extra",
+      "name": "getMeSessions",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
     "extra:getoautherrormessage": {
       "axis": "extra",
       "name": "getOAuthErrorMessage",
@@ -778,6 +788,26 @@
         "flutter": "missing",
         "ios": "missing",
         "javascript": "supported"
+      }
+    },
+    "extra:revokemesession": {
+      "axis": "extra",
+      "name": "revokeMeSession",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:revokemesessions": {
+      "axis": "extra",
+      "name": "revokeMeSessions",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
       }
     },
     "extra:signinsilently": {
@@ -1401,15 +1431,15 @@
       }
     }
   },
-  "generated": "2026-12-09 11:53 UTC",
+  "generated": "2026-12-10 14:46 UTC",
   "product": {
     "branch": "main",
-    "commit": "7cbf77b"
+    "commit": "3a4b49c"
   },
   "sdks": {
-    "android": "65e201f",
-    "flutter": "204935e",
-    "ios": "0076246",
-    "javascript": "f9bb066"
+    "android": "d62aeaf",
+    "flutter": "b54f2af",
+    "ios": "0348e4b",
+    "javascript": "089881e"
   }
 }
