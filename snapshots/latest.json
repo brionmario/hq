@@ -440,6 +440,16 @@
         "javascript": "missing"
       }
     },
+    "extra:deletemepasskey": {
+      "axis": "extra",
+      "name": "deleteMePasskey",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
     "extra:disablehttphandler": {
       "axis": "extra",
       "name": "disableHttpHandler",
@@ -468,6 +478,16 @@
         "flutter": "missing",
         "ios": "missing",
         "javascript": "supported"
+      }
+    },
+    "extra:finishmepasskeyregistration": {
+      "axis": "extra",
+      "name": "finishMePasskeyRegistration",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
       }
     },
     "extra:flushtelemetry": {
@@ -560,12 +580,22 @@
         "javascript": "supported"
       }
     },
+    "extra:getmepasskeys": {
+      "axis": "extra",
+      "name": "getMePasskeys",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
     "extra:getmesessions": {
       "axis": "extra",
       "name": "getMeSessions",
       "sdks": {
         "android": "supported",
-        "flutter": "missing",
+        "flutter": "supported",
         "ios": "missing",
         "javascript": "missing"
       }
@@ -795,7 +825,7 @@
       "name": "revokeMeSession",
       "sdks": {
         "android": "supported",
-        "flutter": "missing",
+        "flutter": "supported",
         "ios": "missing",
         "javascript": "missing"
       }
@@ -805,7 +835,7 @@
       "name": "revokeMeSessions",
       "sdks": {
         "android": "supported",
-        "flutter": "missing",
+        "flutter": "supported",
         "ios": "missing",
         "javascript": "missing"
       }
@@ -843,6 +873,16 @@
     "extra:startdeviceauthorization": {
       "axis": "extra",
       "name": "startDeviceAuthorization",
+      "sdks": {
+        "android": "supported",
+        "flutter": "missing",
+        "ios": "missing",
+        "javascript": "missing"
+      }
+    },
+    "extra:startmepasskeyregistration": {
+      "axis": "extra",
+      "name": "startMePasskeyRegistration",
       "sdks": {
         "android": "supported",
         "flutter": "missing",
@@ -1431,15 +1471,15 @@
       }
     }
   },
-  "generated": "2026-12-10 14:46 UTC",
+  "generated": "2026-12-11 15:37 UTC",
   "product": {
     "branch": "main",
-    "commit": "3a4b49c"
+    "commit": "3c4b17f"
   },
   "sdks": {
-    "android": "d62aeaf",
-    "flutter": "b54f2af",
-    "ios": "0348e4b",
-    "javascript": "089881e"
+    "android": "e8d682e",
+    "flutter": "349fa4b",
+    "ios": "50a0f24",
+    "javascript": "41a9dc4"
   }
 }
