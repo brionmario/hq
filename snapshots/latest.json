@@ -45,7 +45,7 @@
       "name": "authorizationDetails",
       "sdks": {
         "android": "supported",
-        "flutter": "missing",
+        "flutter": "supported",
         "ios": "supported",
         "javascript": "supported"
       }
@@ -245,7 +245,7 @@
       "name": "pushedAuthorizationRequests",
       "sdks": {
         "android": "supported",
-        "flutter": "missing",
+        "flutter": "supported",
         "ios": "supported",
         "javascript": "supported"
       }
@@ -695,7 +695,7 @@
       "name": "initiateCIBA",
       "sdks": {
         "android": "supported",
-        "flutter": "missing",
+        "flutter": "supported",
         "ios": "missing",
         "javascript": "supported"
       }
@@ -795,7 +795,7 @@
       "name": "pollCIBA",
       "sdks": {
         "android": "supported",
-        "flutter": "missing",
+        "flutter": "supported",
         "ios": "missing",
         "javascript": "supported"
       }
@@ -805,7 +805,7 @@
       "name": "pollDeviceAuthorization",
       "sdks": {
         "android": "supported",
-        "flutter": "missing",
+        "flutter": "supported",
         "ios": "missing",
         "javascript": "missing"
       }
@@ -875,7 +875,7 @@
       "name": "startDeviceAuthorization",
       "sdks": {
         "android": "supported",
-        "flutter": "missing",
+        "flutter": "supported",
         "ios": "missing",
         "javascript": "missing"
       }
@@ -935,7 +935,7 @@
       "name": "verifyDeviceCode",
       "sdks": {
         "android": "supported",
-        "flutter": "missing",
+        "flutter": "supported",
         "ios": "missing",
         "javascript": "missing"
       }
@@ -1055,7 +1055,7 @@
       "name": "OU_SELECT",
       "sdks": {
         "android": "supported",
-        "flutter": "missing",
+        "flutter": "supported",
         "ios": "supported",
         "javascript": "supported"
       }
@@ -1205,7 +1205,7 @@
       "name": "getAccessibleOrganizationUnits",
       "sdks": {
         "android": "supported",
-        "flutter": "missing",
+        "flutter": "supported",
         "ios": "missing",
         "javascript": "missing"
       }
@@ -1225,7 +1225,7 @@
       "name": "getCurrentOrganizationUnit",
       "sdks": {
         "android": "supported",
-        "flutter": "missing",
+        "flutter": "supported",
         "ios": "missing",
         "javascript": "supported"
       }
@@ -1471,15 +1471,15 @@
       }
     }
   },
-  "generated": "2026-12-14 14:45 UTC",
+  "generated": "2026-12-15 19:46 UTC",
   "product": {
     "branch": "main",
-    "commit": "95da8fe"
+    "commit": "4a6a7d8"
   },
   "sdks": {
     "android": "e8d682e",
-    "flutter": "349fa4b",
+    "flutter": "9cbb0e0",
     "ios": "50a0f24",
-    "javascript": "2a44f75"
+    "javascript": "51ea8ca"
   }
 }
