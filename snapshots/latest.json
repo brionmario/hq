@@ -655,7 +655,7 @@
       "name": "getUserMeta",
       "sdks": {
         "android": "supported",
-        "flutter": "missing",
+        "flutter": "supported",
         "ios": "missing",
         "javascript": "supported"
       }
@@ -1481,14 +1481,14 @@
       }
     }
   },
-  "generated": "2026-12-22 06:57 UTC",
+  "generated": "2026-12-23 06:26 UTC",
   "product": {
     "branch": "main",
-    "commit": "e47dd6c"
+    "commit": "21369cb"
   },
   "sdks": {
     "android": "4d17bae",
-    "flutter": "7a6db3c",
+    "flutter": "a3ba31c",
     "ios": "4a10cb6",
     "javascript": "5d57572"
   }
